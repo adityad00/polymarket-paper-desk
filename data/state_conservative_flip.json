@@ -1,5 +1,5 @@
 {
-  "cash_usd": 29.6364,
+  "cash_usd": 25.6364,
   "realized_pnl": 1.6364,
   "daily_pnl": 1.6364,
   "daily_date": "2026-12-20",
@@ -15,6 +15,30 @@
       "cost_usd": 2.0,
       "shares": 2.381,
       "opened_utc": "2026-12-20T15:54:44Z"
+    },
+    {
+      "market_id": "5194535",
+      "token_id": "44352115005738646980328681684066440799004738464409043285082355964428203663535",
+      "question": "Will the Iranian regime fall before 2028?",
+      "strategy": "spread_capture",
+      "entry_price": 0.19,
+      "target_price": 0.21,
+      "stop_price": 0.152,
+      "cost_usd": 2.0,
+      "shares": 10.5263,
+      "opened_utc": "2026-12-20T23:46:08Z"
+    },
+    {
+      "market_id": "7737435",
+      "token_id": "497992697721398308539813400773833890701665563151683240380230667595291820032",
+      "question": "Will Recursion default before 2028?",
+      "strategy": "spread_capture",
+      "entry_price": 0.16,
+      "target_price": 0.18,
+      "stop_price": 0.128,
+      "cost_usd": 2.0,
+      "shares": 12.5,
+      "opened_utc": "2026-12-20T23:46:08Z"
     }
   ],
   "closed_count": 1,
