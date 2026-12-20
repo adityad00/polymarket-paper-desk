@@ -3,7 +3,8 @@
 Runs one scan, mark-to-market settlement, and paper-trade cycle for Polymarket.
 #>
 param(
-    [switch]$LogSkips
+    [switch]$LogSkips,
+    [switch]$NotifyAlways
 )
 
 $ErrorActionPreference = "Stop"
@@ -89,8 +90,8 @@ if ($config.kill_switch) {
 if ($state.daily_pnl -le (-1.0 * [double]$config.daily_loss_limit_usd)) {
     Write-Output "Daily loss limit reached. Pausing new entries until next UTC day."
     Save-DeskState -RootDir $RootDir -State $state
-    if ($alertLines.Count -gt 0) {
-        $alertLines += "Daily loss limit reached (`$$([math]::Round($state.daily_pnl, 2))). New entries paused."
+    if ($alertLines.Count -gt 0 -or $NotifyAlways) {
+        $alertLines += ("Daily loss limit reached (`${0:N2}). New entries paused until next UTC day. Cash: `${1:N2}" -f $state.daily_pnl, $state.cash_usd)
         Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
     }
     exit 0
@@ -98,7 +99,8 @@ if ($state.daily_pnl -le (-1.0 * [double]$config.daily_loss_limit_usd)) {
 if ($state.open_positions.Count -ge [int]$config.max_open_positions) {
     Write-Output "Max open positions reached ($($config.max_open_positions)). Skipping new entries."
     Save-DeskState -RootDir $RootDir -State $state
-    if ($alertLines.Count -gt 0) {
+    if ($alertLines.Count -gt 0 -or $NotifyAlways) {
+        $alertLines += ("Max open positions ({0}/{1}). Cash: `${2:N2} | Realized PnL: `${3:N2}" -f $state.open_positions.Count, $config.max_open_positions, $state.cash_usd, $state.realized_pnl)
         Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
     }
     exit 0
@@ -235,7 +237,7 @@ Save-DeskState -RootDir $RootDir -State $state
 $summaryLine = ("Scan complete: Opened {0} paper trades, skipped {1} markets. Cash: `${2:N2} | Realized PnL: `${3:N2}" -f `
     $openedThisRun, $skippedCount, $state.cash_usd, $state.realized_pnl)
 Write-Output $summaryLine
-if ($alertLines.Count -gt 0) {
+if ($alertLines.Count -gt 0 -or $NotifyAlways) {
     $alertLines += $summaryLine
     Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
 }
