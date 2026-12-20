@@ -180,6 +180,70 @@ function Send-TelegramAlert {
     }
 }
 
+function Invoke-AIRuleCheck {
+    param(
+        [string]$Question,
+        [string]$Description,
+        [string]$Strategy,
+        [double]$Bid,
+        [double]$Ask
+    )
+    $apiKey = if ($env:GEMINI_API_KEY) { $env:GEMINI_API_KEY.Trim() } else { "" }
+    if ([string]::IsNullOrWhiteSpace($apiKey)) {
+        return [PSCustomObject]@{ approved = $true; reason = "AI_KEY_NOT_SET" }
+    }
+
+    $descSnippet = if ($Description) {
+        $clean = ($Description -replace '[\r\n]+', ' ').Trim()
+        if ($clean.Length -gt 800) { $clean.Substring(0, 800) } else { $clean }
+    } else { "No description provided." }
+
+    $prompt = @"
+You are a strict Polymarket risk-gate analyst. Decide if this candidate trade has clear, unambiguous resolution rules and is NOT a live in-play sports coin-flip or subjective trap.
+Strategy: $Strategy
+Market: $Question
+Bid/Ask: $Bid / $Ask
+Rules: $descSnippet
+
+Reply with ONLY one line:
+PASS: <short reason>
+or
+SKIP: <short reason>
+"@
+
+    $uri = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
+    $bodyObj = @{
+        contents = @(@{
+            parts = @(@{ text = $prompt })
+        })
+        generationConfig = @{
+            temperature = 0.0
+            maxOutputTokens = 80
+        }
+    }
+    $payload = $bodyObj | ConvertTo-Json -Depth 6 -Compress
+
+    try {
+        if ($IsLinux -or $IsMacOS) {
+            $resp = (& curl -4 -sS -X POST $uri -H "Content-Type: application/json" --data-raw $payload 2>&1) -join "`n"
+            if ($LASTEXITCODE -ne 0) {
+                return [PSCustomObject]@{ approved = $true; reason = "AI_FALLBACK_CURL_ERR" }
+            }
+            $json = $resp | ConvertFrom-Json -ErrorAction SilentlyContinue
+        } else {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $json = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 15
+        }
+        $reply = ($json.candidates[0].content.parts[0].text).Trim()
+        if ($reply -match '^SKIP:') {
+            return [PSCustomObject]@{ approved = $false; reason = $reply }
+        }
+        return [PSCustomObject]@{ approved = $true; reason = $reply }
+    } catch {
+        return [PSCustomObject]@{ approved = $true; reason = "AI_FALLBACK_ERR" }
+    }
+}
+
 function Get-OrderBookSummary {
     param([string]$TokenId)
     $uri = "https://clob.polymarket.com/book?token_id=$TokenId"

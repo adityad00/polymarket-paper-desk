@@ -176,7 +176,10 @@ foreach ($m in $markets) {
 
     # Strategy 1: Spread Capture (resting maker limit buy inside spread)
     $sc = $config.spread_capture
-    if ($sc.enabled -and $book.spread -ge [double]$sc.min_spread -and $book.spread -le [double]$sc.max_spread `
+    $hoursLeft = if ($endDt) { ($endDt - $nowUtc).TotalHours } else { 999.0 }
+    $minHours = if ($sc.min_hours_to_end) { [double]$sc.min_hours_to_end } else { 12.0 }
+    if ($sc.enabled -and $hoursLeft -ge $minHours `
+        -and $book.spread -ge [double]$sc.min_spread -and $book.spread -le [double]$sc.max_spread `
         -and $book.mid -ge [double]$sc.min_mid -and $book.mid -le [double]$sc.max_mid) {
         $chosenStrategy = "spread_capture"
         $entryPrice = [math]::Round($book.best_bid + 0.01, 4)
@@ -200,6 +203,18 @@ foreach ($m in $markets) {
 
     if (-not $chosenStrategy) {
         $skippedCount++
+        continue
+    }
+
+    # Optional AI Resolution-Rule Gate (active when GEMINI_API_KEY is set)
+    $aiCheck = Invoke-AIRuleCheck -Question $m.question -Description $m.description -Strategy $chosenStrategy -Bid $book.best_bid -Ask $book.best_ask
+    if (-not $aiCheck.approved) {
+        $skippedCount++
+        if ($LogSkips) {
+            Write-JournalRow -RootDir $RootDir -Action "SKIP" -Strategy $chosenStrategy -MarketId $mktId `
+                -Question $m.question -Price $book.mid -SizeUsd 0 -Shares 0 -FeeUsd 0 -PnlUsd 0 -Reason ("AI_" + $aiCheck.reason)
+        }
+        Write-Output ("  [AI-SKIP] {0} | {1}" -f $m.question, $aiCheck.reason)
         continue
     }
 
