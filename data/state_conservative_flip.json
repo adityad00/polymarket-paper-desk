@@ -1,12 +1,10 @@
-﻿{
-    "cash_usd":  30,
-    "realized_pnl":  0,
-    "daily_pnl":  0,
-    "daily_date":  "2026-12-20",
-    "open_positions":  [
-
-                       ],
-    "closed_count":  0,
-    "wins":  0,
-    "losses":  0
+{
+  "cash_usd": 30,
+  "realized_pnl": 0,
+  "daily_pnl": 0,
+  "daily_date": "2026-12-20",
+  "open_positions": [],
+  "closed_count": 0,
+  "wins": 0,
+  "losses": 0
 }
