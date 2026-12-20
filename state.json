@@ -1,23 +1,35 @@
-{
-  "cash_usd": 25.2525,
-  "realized_pnl": -1.7475,
-  "daily_pnl": -1.7475,
-  "daily_date": "2026-12-20",
-  "open_positions": [
-    {
-      "market_id": "7924161",
-      "token_id": "853545161957160088338550918416039645433504854161854927905493701257729146880",
-      "question": "Guanzate: Svyatoslav Gulin vs Giorgio Tabacco",
-      "strategy": "spread_capture",
-      "entry_price": 0.3,
-      "target_price": 0.32,
-      "stop_price": 0.255,
-      "cost_usd": 3.0,
-      "shares": 10.0,
-      "opened_utc": "2026-12-20T11:13:59Z"
-    }
-  ],
-  "closed_count": 2,
-  "wins": 1,
-  "losses": 1
+﻿{
+    "cash_usd":  22.2525,
+    "realized_pnl":  -1.7475,
+    "daily_pnl":  -1.7475,
+    "daily_date":  "2026-12-20",
+    "open_positions":  [
+                           {
+                               "market_id":  "7924161",
+                               "token_id":  "853545161957160088338550918416039645433504854161854927905493701257729146880",
+                               "question":  "Guanzate: Svyatoslav Gulin vs Giorgio Tabacco",
+                               "strategy":  "spread_capture",
+                               "entry_price":  0.3,
+                               "target_price":  0.32,
+                               "stop_price":  0.255,
+                               "cost_usd":  3.0,
+                               "shares":  10.0,
+                               "opened_utc":  "2026-12-20T11:13:59Z"
+                           },
+                           {
+                               "market_id":  "7937529",
+                               "token_id":  "731565422219026599944718034740395086692066847340616077005334049690656702464",
+                               "question":  "Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner",
+                               "strategy":  "spread_capture",
+                               "entry_price":  0.18,
+                               "target_price":  0.2,
+                               "stop_price":  0.153,
+                               "cost_usd":  3,
+                               "shares":  16.6667,
+                               "opened_utc":  "2026-12-20T11:21:02Z"
+                           }
+                       ],
+    "closed_count":  2,
+    "wins":  1,
+    "losses":  1
 }

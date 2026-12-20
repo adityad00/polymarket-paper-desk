@@ -12,6 +12,7 @@ $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 $config = Get-DeskConfig -RootDir $RootDir
 $state = Get-DeskState -RootDir $RootDir -Config $config
+$alertLines = @()
 
 Write-Output "=== Polymarket Paper-Trading Desk ==="
 Write-Output ("UTC Time: {0} | Cash: `${1:N2} | Open: {2}/{3} | Daily PnL: `${4:N2}" -f `
@@ -62,8 +63,10 @@ foreach ($pos in $state.open_positions) {
                 -MarketId $pos.market_id -Question $pos.question -Price $exitPrice `
                 -SizeUsd $netProceeds -Shares $pos.shares -FeeUsd $exitFee -PnlUsd $pnl -Reason $exitReason
 
-            Write-Output ("  [CLOSE] {0} | {1} | Exit @ {2:N3} | PnL: `${3:N2} ({4})" -f `
+            $line = ("  [CLOSE] {0} | {1} | Exit @ {2:N3} | PnL: `${3:N2} ({4})" -f `
                 $pos.strategy, $pos.question, $exitPrice, $pnl, $exitReason)
+            Write-Output $line
+            $alertLines += $line
         } else {
             $remainingPositions += $pos
             $unrealized = ([double]$pos.shares * $currentBid) - [double]$pos.cost_usd
@@ -86,11 +89,18 @@ if ($config.kill_switch) {
 if ($state.daily_pnl -le (-1.0 * [double]$config.daily_loss_limit_usd)) {
     Write-Output "Daily loss limit reached. Pausing new entries until next UTC day."
     Save-DeskState -RootDir $RootDir -State $state
+    if ($alertLines.Count -gt 0) {
+        $alertLines += "Daily loss limit reached (`$$([math]::Round($state.daily_pnl, 2))). New entries paused."
+        Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
+    }
     exit 0
 }
 if ($state.open_positions.Count -ge [int]$config.max_open_positions) {
     Write-Output "Max open positions reached ($($config.max_open_positions)). Skipping new entries."
     Save-DeskState -RootDir $RootDir -State $state
+    if ($alertLines.Count -gt 0) {
+        Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
+    }
     exit 0
 }
 
@@ -215,10 +225,17 @@ foreach ($m in $markets) {
         -SizeUsd $sizeUsd -Shares $shares -FeeUsd 0.0 -PnlUsd 0.0 `
         -Reason ("bid={0} ask={1} target={2} stop={3}" -f $book.best_bid, $book.best_ask, $targetPrice, $stopPrice)
 
-    Write-Output ("  [OPEN]  {0} | {1} | Limit Buy {2} sh @ {3:N3} (`${4:N2}) | Target {5:N3} / Stop {6:N3}" -f `
+    $openLine = ("  [OPEN]  {0} | {1} | Limit Buy {2} sh @ {3:N3} (`${4:N2}) | Target {5:N3} / Stop {6:N3}" -f `
         $chosenStrategy, $m.question, $shares, $entryPrice, $sizeUsd, $targetPrice, $stopPrice)
+    Write-Output $openLine
+    $alertLines += $openLine
 }
 
 Save-DeskState -RootDir $RootDir -State $state
-Write-Output ("Scan complete: Opened {0} paper trades, skipped {1} markets. Cash remaining: `${2:N2}" -f `
-    $openedThisRun, $skippedCount, $state.cash_usd)
+$summaryLine = ("Scan complete: Opened {0} paper trades, skipped {1} markets. Cash: `${2:N2} | Realized PnL: `${3:N2}" -f `
+    $openedThisRun, $skippedCount, $state.cash_usd, $state.realized_pnl)
+Write-Output $summaryLine
+if ($alertLines.Count -gt 0) {
+    $alertLines += $summaryLine
+    Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
+}

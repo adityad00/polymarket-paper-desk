@@ -18,6 +18,9 @@ jobs:
 
       - name: Run paper-trading scan and settlement
         shell: pwsh
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           ./run_desk.ps1
           Write-Output ""

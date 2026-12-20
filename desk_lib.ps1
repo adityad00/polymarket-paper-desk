@@ -95,6 +95,26 @@ function Get-MarketById {
     return Invoke-RestMethod -Uri $uri -TimeoutSec 15
 }
 
+function Send-TelegramAlert {
+    param([string]$Message)
+    $token = $env:TELEGRAM_BOT_TOKEN
+    $chatId = $env:TELEGRAM_CHAT_ID
+    if ([string]::IsNullOrWhiteSpace($token) -or [string]::IsNullOrWhiteSpace($chatId)) {
+        return
+    }
+    try {
+        $uri = "https://api.telegram.org/bot$token/sendMessage"
+        $body = @{
+            chat_id    = $chatId
+            text       = $Message
+            parse_mode = "HTML"
+        } | ConvertTo-Json
+        Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 10 | Out-Null
+    } catch {
+        Write-Warning "Telegram notification failed: $($_.Exception.Message)"
+    }
+}
+
 function Get-OrderBookSummary {
     param([string]$TokenId)
     $uri = "https://clob.polymarket.com/book?token_id=$TokenId"
