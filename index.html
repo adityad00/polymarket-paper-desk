@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Polymarket Paper-Trading Desk</title>
+  <title>Polymarket Practice Bot — Simple Dashboard</title>
   <style>
     :root {
       --bg: #0b0f17;
       --card: #131a26;
+      --card-alt: #172030;
       --border: #1f293a;
       --text: #e6edf7;
-      --muted: #8b9bb4;
+      --muted: #93a3bc;
       --green: #22c55e;
       --red: #ef4444;
       --blue: #3b82f6;
@@ -22,127 +23,192 @@
       background: var(--bg);
       color: var(--text);
       padding: 20px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    h1 { font-size: 1.35rem; font-weight: 700; }
-    .sub { color: var(--muted); font-size: 0.85rem; }
+    h1 { font-size: 1.4rem; font-weight: 700; }
+    .sub { color: var(--muted); font-size: 0.84rem; }
     button {
       background: var(--blue); color: #fff; border: none; padding: 8px 14px;
       border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
     }
     button:hover { opacity: 0.9; }
+
+    .status-banner {
+      background: linear-gradient(135deg, #162238, #131a26);
+      border: 1px solid #273754;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .status-banner h2 { font-size: 0.95rem; color: #93c5fd; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .status-banner p { font-size: 0.96rem; color: var(--text); }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px; margin-bottom: 18px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px 16px;
     }
-    .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .label { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
     .value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .hint { color: var(--muted); font-size: 0.76rem; margin-top: 6px; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
     .warn { color: var(--amber); }
-    .section { margin-bottom: 20px; }
-    .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .progress-wrap { background: #1e2738; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 8px; }
-    .progress-bar { background: var(--blue); height: 100%; transition: width 0.3s ease; }
+
+    .section { margin-bottom: 18px; }
+    .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .progress-wrap { background: #1e2738; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { background: linear-gradient(90deg, var(--blue), var(--green)); height: 100%; transition: width 0.3s ease; }
+
+    .learn-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .learn-box {
+      background: var(--card-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .learn-box h3 { font-size: 0.9rem; margin-bottom: 6px; color: #93c5fd; }
+    .learn-box p { font-size: 0.83rem; color: var(--muted); }
+    .learn-box strong { color: var(--text); }
+
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; }
     .badge {
       display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
-      background: #1e293b; color: var(--text);
+      background: #1e293b; color: var(--text); white-space: nowrap;
     }
     .badge.open { background: rgba(59,130,246,0.18); color: #60a5fa; }
-    .badge.close { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .badge.win { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .badge.loss { background: rgba(239,68,68,0.18); color: #f87171; }
     .badge.skip { background: rgba(139,155,180,0.15); color: var(--muted); }
     .filters { display: flex; gap: 6px; }
     .filter-btn {
-      background: #1e2738; color: var(--muted); padding: 4px 10px; font-size: 0.75rem;
+      background: #1e2738; color: var(--muted); padding: 5px 11px; font-size: 0.76rem;
     }
     .filter-btn.active { background: var(--blue); color: #fff; }
-    svg { width: 100%; height: 160px; display: block; }
+    svg { width: 100%; height: 150px; display: block; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Polymarket Paper-Trading Desk</h1>
-        <div class="sub" id="lastUpdated">Loading latest state...</div>
+        <h1>Polymarket Practice Bot</h1>
+        <div class="sub" id="lastUpdated">Loading latest status...</div>
       </div>
-      <button onclick="loadData()">Refresh</button>
+      <button onclick="loadData()">Refresh Data</button>
     </header>
+
+    <div class="status-banner">
+      <h2>What Is Happening Right Now?</h2>
+      <p id="plainStatus">Checking your practice account...</p>
+    </div>
 
     <div class="grid">
       <div class="card">
-        <div class="label">Free Cash</div>
+        <div class="label">Practice Cash</div>
         <div class="value" id="cash">--</div>
+        <div class="hint">Fake money ready for new bets (started at $30.00).</div>
       </div>
       <div class="card">
-        <div class="label">Deployed</div>
+        <div class="label">In Active Bets</div>
         <div class="value" id="deployed">--</div>
+        <div class="hint">Money currently inside open predictions.</div>
       </div>
       <div class="card">
-        <div class="label">Realized PnL</div>
+        <div class="label">Total Profit / Loss</div>
         <div class="value" id="realizedPnl">--</div>
+        <div class="hint">Net result across all finished bets so far.</div>
       </div>
       <div class="card">
-        <div class="label">Today PnL</div>
+        <div class="label">Today's Profit / Loss</div>
         <div class="value" id="dailyPnl">--</div>
+        <div class="hint">Auto-pauses if today hits -$2.50 to protect cash.</div>
       </div>
       <div class="card">
         <div class="label">Win Rate</div>
         <div class="value" id="winRate">--</div>
+        <div class="hint">How many finished bets made money vs. lost.</div>
       </div>
     </div>
 
     <div class="card section">
       <div class="section-title">
-        <span>Live Graduation Gate (Target: 30+ closed trades &amp; positive PnL)</span>
+        <span>Practice Goal: 30 Finished Bets Before Using Real Money</span>
         <span id="gateText" class="sub">0 / 30</span>
       </div>
       <div class="progress-wrap"><div class="progress-bar" id="gateBar" style="width: 0%"></div></div>
+      <div class="hint">Think of this like a flight simulator: the bot must prove it can stay profitable over 30+ practice bets before you ever risk $1 of real money.</div>
     </div>
 
     <div class="card section">
-      <div class="section-title"><span>Cumulative Realized PnL</span></div>
-      <svg id="pnlChart" viewBox="0 0 800 160" preserveAspectRatio="none"></svg>
+      <div class="section-title">
+        <span>How This Works (No Trading Knowledge Needed)</span>
+      </div>
+      <div class="learn-grid">
+        <div class="learn-box">
+          <h3>1. What is Polymarket?</h3>
+          <p>People buy <strong>"Yes" or "No" tickets</strong> on real-world events (sports, politics, news). Each ticket costs <strong>1¢ to 99¢</strong>. If the event happens, a "Yes" ticket pays <strong>$1.00</strong>.</p>
+        </div>
+        <div class="learn-box">
+          <h3>2. Spread Capture (Quick Flip)</h3>
+          <p>If buyers offer <strong>45¢</strong> and sellers ask <strong>47¢</strong>, the bot tries to buy at <strong>46¢</strong> and sell at <strong>48¢</strong> to pocket the small price gap—without waiting for the event to end.</p>
+        </div>
+        <div class="learn-box">
+          <h3>3. Target Hit vs. Stop Loss</h3>
+          <p><strong>Target Hit</strong> = Sold at our goal price for a profit. <strong>Stop Loss</strong> = Price dropped too much, so the bot exited early to avoid losing the whole $3.00 bet.</p>
+        </div>
+        <div class="learn-box">
+          <h3>4. AI &amp; Safety Rules</h3>
+          <p>Each bet is capped at <strong>$3.00</strong>. Before entering, an AI reads the event rules to skip confusing traps, and the bot skips live matches ending under 12 hours.</p>
+        </div>
+      </div>
     </div>
 
     <div class="card section">
-      <div class="section-title"><span>Open Paper Positions</span></div>
+      <div class="section-title">
+        <span>Profit &amp; Loss Over Time</span>
+        <span class="sub" id="chartLabel">Dashed line = $0.00 break-even</span>
+      </div>
+      <svg id="pnlChart" viewBox="0 0 800 150" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card section">
+      <div class="section-title"><span>Active Bets Right Now</span></div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Strategy</th><th>Market</th><th>Entry</th><th>Target</th><th>Stop</th><th>Size</th><th>Opened (UTC)</th></tr>
+            <tr><th>Event</th><th>Strategy</th><th>Bought At</th><th>Sell Goal</th><th>Safety Stop</th><th>Bet Size</th></tr>
           </thead>
-          <tbody id="openBody"><tr><td colspan="7" class="sub">No open positions</td></tr></tbody>
+          <tbody id="openBody"><tr><td colspan="6" class="sub">No active bets right now</td></tr></tbody>
         </table>
       </div>
     </div>
 
     <div class="card section">
       <div class="section-title">
-        <span>Trade Journal</span>
+        <span>Bet History (What the Bot Did)</span>
         <div class="filters">
-          <button class="filter-btn active" onclick="setFilter('TRADES', this)">Trades Only</button>
-          <button class="filter-btn" onclick="setFilter('CLOSE', this)">Closed</button>
-          <button class="filter-btn" onclick="setFilter('ALL', this)">All (incl. Skips)</button>
+          <button class="filter-btn active" onclick="setFilter('TRADES', this)">Bets Only</button>
+          <button class="filter-btn" onclick="setFilter('CLOSE', this)">Finished Bets</button>
+          <button class="filter-btn" onclick="setFilter('ALL', this)">Everything (incl. Skipped)</button>
         </div>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Time (UTC)</th><th>Action</th><th>Strategy</th><th>Market</th><th>Price</th><th>Size</th><th>PnL</th><th>Reason</th></tr>
+            <tr><th>Time (UTC)</th><th>What Happened</th><th>Event</th><th>Ticket Price</th><th>Money</th><th>Profit / Loss</th><th>Plain-English Note</th></tr>
           </thead>
           <tbody id="journalBody"></tbody>
         </table>
@@ -190,6 +256,31 @@
       return `${sign}$${Math.abs(num).toFixed(2)}`;
     }
 
+    function fmtCents(p) {
+      const c = Math.round((Number(p) || 0) * 100);
+      return `${c}¢`;
+    }
+
+    function explainRow(r) {
+      if (r.action === 'PAPER_OPEN') {
+        const t = (r.reason.match(/target=([0-9.]+)/) || [])[1];
+        const s = (r.reason.match(/stop=([0-9.]+)/) || [])[1];
+        return `Placed a practice bet at ${fmtCents(r.price)}. Aims to sell at ${t ? fmtCents(t) : 'target'}, safety stop at ${s ? fmtCents(s) : 'stop'}.`;
+      }
+      if (r.action === 'PAPER_CLOSE') {
+        if (r.reason === 'TARGET_HIT') return 'Sold at our profit goal! Price moved up as planned.';
+        if (r.reason === 'STOP_LOSS') return 'Safety stop triggered — exited early because price dropped.';
+        if (r.reason === 'MARKET_RESOLVED') return 'Event finished and settled automatically.';
+        return r.reason;
+      }
+      if (r.reason === 'LOW_LIQUIDITY') return 'Skipped: Not enough money in this market.';
+      if (r.reason === 'LOW_VOLUME') return 'Skipped: Too few people trading this right now.';
+      if (r.reason === 'THIN_BOOK_DEPTH') return 'Skipped: Order book too thin (hard to buy/sell cleanly).';
+      if (r.reason === 'RED_FLAG_DISPUTED') return 'Skipped: Market result is being disputed.';
+      if (r.reason === 'PAST_END_DATE') return 'Skipped: Event already ended.';
+      return `Skipped: ${r.reason}`;
+    }
+
     function setFilter(f, btn) {
       currentFilter = f;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -204,22 +295,26 @@
 
       const tbody = document.getElementById('journalBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="sub">No matching journal entries</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="sub">No matching entries yet</td></tr>';
         return;
       }
       tbody.innerHTML = rows.slice(0, 80).map(r => {
-        const badgeCls = r.action === 'PAPER_OPEN' ? 'open' : (r.action === 'PAPER_CLOSE' ? 'close' : 'skip');
         const pnlNum = Number(r.pnl_usd) || 0;
+        let badgeCls = 'skip', actionLabel = 'Skipped';
+        if (r.action === 'PAPER_OPEN') { badgeCls = 'open'; actionLabel = 'Bought'; }
+        else if (r.action === 'PAPER_CLOSE') {
+          badgeCls = pnlNum >= 0 ? 'win' : 'loss';
+          actionLabel = pnlNum >= 0 ? 'Won' : 'Lost';
+        }
         const pnlCls = r.action === 'PAPER_CLOSE' ? (pnlNum >= 0 ? 'pos' : 'neg') : '';
         return `<tr>
           <td class="sub">${r.timestamp_utc.replace('T', ' ').replace('Z', '')}</td>
-          <td><span class="badge ${badgeCls}">${r.action}</span></td>
-          <td>${r.strategy}</td>
+          <td><span class="badge ${badgeCls}">${actionLabel}</span></td>
           <td>${r.question}</td>
-          <td>${r.price}</td>
+          <td>${Number(r.price) > 0 ? fmtCents(r.price) : '0¢'}</td>
           <td>${fmtUsd(r.size_usd)}</td>
           <td class="${pnlCls}">${r.action === 'PAPER_CLOSE' ? fmtUsd(pnlNum) : '--'}</td>
-          <td class="sub">${r.reason}</td>
+          <td class="sub">${explainRow(r)}</td>
         </tr>`;
       }).join('');
     }
@@ -232,7 +327,7 @@
       const min = Math.min(...pts, -1);
       const max = Math.max(...pts, 1);
       const range = max - min || 1;
-      const w = 800, h = 160, pad = 16;
+      const w = 800, h = 150, pad = 16;
       const zeroY = h - pad - ((0 - min) / range) * (h - pad * 2);
 
       const coords = pts.map((v, i) => {
@@ -265,7 +360,7 @@
       const closed = Number(state.closed_count) || 0;
       const wins = Number(state.wins) || 0;
       const losses = Number(state.losses) || 0;
-      const winRate = closed > 0 ? ((wins / closed) * 100).toFixed(1) + '%' : '--';
+      const winRate = closed > 0 ? ((wins / closed) * 100).toFixed(0) + '%' : '--';
 
       document.getElementById('cash').textContent = fmtUsd(state.cash_usd);
       document.getElementById('deployed').textContent = fmtUsd(deployed);
@@ -278,24 +373,29 @@
       dEl.textContent = fmtUsd(daily);
       dEl.className = 'value ' + (daily >= 0 ? 'pos' : 'neg');
 
-      document.getElementById('winRate').textContent = `${winRate} (${wins}W/${losses}L)`;
+      document.getElementById('winRate').textContent = closed > 0 ? `${winRate} (${wins}W/${losses}L)` : 'No finished bets';
+
+      const paused = daily <= -2.50;
+      const statusMsg = paused
+        ? `Your bot started with $30.00 of fake practice money. It currently has ${fmtUsd(state.cash_usd)} in cash and is <strong>paused for today</strong> because it hit its -$2.50 daily safety limit. It will automatically start scanning again tomorrow at 00:00 UTC (5:30 AM IST).`
+        : `Your bot started with $30.00 of fake practice money. It currently has ${fmtUsd(state.cash_usd)} in cash, ${openPositions.length} active bet(s), and checks Polymarket every 30 minutes automatically.`;
+      document.getElementById('plainStatus').innerHTML = statusMsg;
 
       const pct = Math.min(100, (closed / 30) * 100);
-      document.getElementById('gateText').textContent = `${closed} / 30 closed trades` + (closed >= 30 && realized > 0 ? ' — READY' : '');
+      document.getElementById('gateText').textContent = `${closed} / 30 finished bets` + (closed >= 30 && realized > 0 ? ' — Ready!' : '');
       document.getElementById('gateBar').style.width = `${pct}%`;
 
       const openBody = document.getElementById('openBody');
       if (openPositions.length === 0) {
-        openBody.innerHTML = '<tr><td colspan="7" class="sub">No open positions</td></tr>';
+        openBody.innerHTML = '<tr><td colspan="6" class="sub">No active bets right now</td></tr>';
       } else {
         openBody.innerHTML = openPositions.map(p => `<tr>
-          <td>${p.strategy}</td>
           <td>${p.question}</td>
-          <td>${Number(p.entry_price).toFixed(3)}</td>
-          <td class="pos">${Number(p.target_price).toFixed(3)}</td>
-          <td class="neg">${Number(p.stop_price).toFixed(3)}</td>
+          <td>${p.strategy === 'spread_capture' ? 'Quick Flip' : 'Safe Bond'}</td>
+          <td>${fmtCents(p.entry_price)}</td>
+          <td class="pos">${fmtCents(p.target_price)}</td>
+          <td class="neg">${fmtCents(p.stop_price)}</td>
           <td>${fmtUsd(p.cost_usd)}</td>
-          <td class="sub">${(p.opened_utc || '').replace('T', ' ').replace('Z', '')}</td>
         </tr>`).join('');
       }
 
@@ -303,8 +403,8 @@
       renderChart(closedRows);
       renderJournal();
 
-      const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc : state.daily_date;
-      document.getElementById('lastUpdated').textContent = `Last journal activity: ${latestTime} | UTC Day: ${state.daily_date}`;
+      const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc.replace('T', ' ').replace('Z', ' UTC') : state.daily_date;
+      document.getElementById('lastUpdated').textContent = `Last activity: ${latestTime}`;
     }
 
     loadData();
