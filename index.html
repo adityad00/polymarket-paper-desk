@@ -91,7 +91,27 @@
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .card:hover { border-color: rgba(148, 163, 184, 0.28); }
-    .kpi-label { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .kpi-label {
+      color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .info-tip {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border-radius: 50%; font-size: 0.68rem; font-weight: 700;
+      background: rgba(148, 163, 184, 0.16); color: var(--muted); cursor: help; flex-shrink: 0;
+      text-transform: none; letter-spacing: 0;
+    }
+    .info-tip:hover { background: var(--blue); color: #fff; }
+    .info-tip::after {
+      content: attr(data-tip);
+      position: absolute; bottom: calc(100% + 8px); right: 0;
+      width: 230px; padding: 8px 10px; border-radius: 8px;
+      background: #0f172a; border: 1px solid var(--border-glow); color: var(--text);
+      font-size: 0.75rem; font-weight: 400; line-height: 1.4;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 30;
+    }
+    .info-tip:hover::after { opacity: 1; }
     .kpi-val { font-size: 1.7rem; font-weight: 700; margin-top: 6px; letter-spacing: -0.02em; }
     .kpi-hint { color: var(--muted); font-size: 0.76rem; margin-top: 6px; }
     .pos { color: var(--green); }
@@ -173,7 +193,7 @@
       </div>
       <div class="header-actions">
         <div class="status-pill"><span class="dot active" id="statusDot"></span><span id="statusBadge">Checking...</span></div>
-        <button onclick="loadData()">Refresh</button>
+        <button id="refreshBtn" onclick="loadData(true)">Refresh</button>
       </div>
     </header>
 
@@ -184,22 +204,22 @@
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">Practice Cash</div>
+        <div class="kpi-label"><span>Practice Cash</span><span class="info-tip" data-tip="Fake money sitting free in your account, ready to place new practice bets. Started at $30.00.">?</span></div>
         <div class="kpi-val num" id="cash">--</div>
         <div class="kpi-hint">Started at $30.00 (fake money)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">In Active Bets</div>
+        <div class="kpi-label"><span>In Active Bets</span><span class="info-tip" data-tip="Money currently locked inside open Polymarket tickets waiting to hit their target or stop-loss.">?</span></div>
         <div class="kpi-val num" id="deployed">--</div>
         <div class="kpi-hint">Locked in open predictions</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Total Profit / Loss</div>
+        <div class="kpi-label"><span>Total Profit / Loss</span><span class="info-tip" data-tip="Your net profit or loss across all finished bets so far (does not count open bets).">?</span></div>
         <div class="kpi-val num" id="realizedPnl">--</div>
         <div class="kpi-hint">Across all finished bets</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Today's Profit / Loss</div>
+        <div class="kpi-label"><span>Today's Profit / Loss</span><span class="info-tip" data-tip="Profit or loss since 00:00 UTC today. If it drops to -$2.50, the bot pauses until tomorrow to protect your cash.">?</span></div>
         <div class="kpi-val num" id="dailyPnl">--</div>
         <div class="kpi-hint">Daily safety stop at -$2.50</div>
       </div>
@@ -216,7 +236,10 @@
       </div>
 
       <div class="card">
-        <div class="section-title"><span>Win vs. Loss Split</span></div>
+        <div class="section-title">
+          <span>Win vs. Loss Split</span>
+          <span class="info-tip" data-tip="Percentage of finished bets that closed in profit (green) vs. closed at a loss (red).">?</span>
+        </div>
         <div class="donut-wrap" id="donutWrap">
           <svg width="130" height="130" viewBox="0 0 130 130" id="donutSvg"></svg>
           <div class="donut-legend">
@@ -465,85 +488,108 @@
         <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="#334155" stroke-dasharray="4 4" />
         <polygon fill="url(#${gradId})" points="${areaPts}" />
         <polyline fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" />
-        ${mapped.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${stroke}" stroke="#0b0f17" stroke-width="2" data-idx="${i}" style="cursor:pointer" />`).join('')}
+        ${mapped.map((p, i) => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${stroke}" stroke="#0b0f17" stroke-width="2" />
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="16" fill="transparent" data-idx="${i}" style="cursor:pointer" />
+        `).join('')}
       `;
 
-      svg.querySelectorAll('circle').forEach(c => {
+      const boxRect = () => svg.parentElement.getBoundingClientRect();
+      svg.querySelectorAll('circle[data-idx]').forEach(c => {
         c.addEventListener('mouseenter', e => {
           const p = mapped[Number(e.target.dataset.idx)];
+          const cRect = e.target.getBoundingClientRect();
+          const bRect = boxRect();
           tip.textContent = p.label;
           tip.style.display = 'block';
-          tip.style.left = Math.min(e.offsetX + 12, 520) + 'px';
-          tip.style.top = Math.max(e.offsetY - 28, 10) + 'px';
+          tip.style.left = Math.max(8, Math.min(cRect.left - bRect.left - 40, bRect.width - 220)) + 'px';
+          tip.style.top = Math.max(8, cRect.top - bRect.top - 34) + 'px';
         });
         c.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       });
     }
 
-    async function loadData() {
-      const bust = `?t=${Date.now()}`;
-      const [stateRes, csvRes] = await Promise.all([
-        fetch('state.json' + bust),
-        fetch('journal.csv' + bust)
-      ]);
-      const state = await stateRes.json();
-      const csvText = await csvRes.text();
-      allRows = parseCsv(csvText);
-
-      const openPositions = Array.isArray(state.open_positions) ? state.open_positions : [];
-      const deployed = openPositions.reduce((s, p) => s + (Number(p.cost_usd) || 0), 0);
-      const realized = Number(state.realized_pnl) || 0;
-      const daily = Number(state.daily_pnl) || 0;
-      const closed = Number(state.closed_count) || 0;
-      const wins = Number(state.wins) || 0;
-      const losses = Number(state.losses) || 0;
-
-      document.getElementById('cash').textContent = fmtUsd(state.cash_usd);
-      document.getElementById('deployed').textContent = fmtUsd(deployed);
-
-      const rEl = document.getElementById('realizedPnl');
-      rEl.textContent = fmtUsd(realized);
-      rEl.className = 'kpi-val num ' + (realized >= 0 ? 'pos' : 'neg');
-
-      const dEl = document.getElementById('dailyPnl');
-      dEl.textContent = fmtUsd(daily);
-      dEl.className = 'kpi-val num ' + (daily >= 0 ? 'pos' : 'neg');
-
-      const paused = daily <= -2.50;
-      const dot = document.getElementById('statusDot');
-      const badge = document.getElementById('statusBadge');
-      dot.className = 'dot ' + (paused ? 'paused' : 'active');
-      badge.textContent = paused ? 'Paused (Daily Limit)' : 'Active (Scanning 24/7)';
-
-      document.getElementById('plainStatus').innerHTML = paused
-        ? `Your bot started with <strong>$30.00</strong> of fake practice money. It currently has <strong>${fmtUsd(state.cash_usd)}</strong> in cash and is <strong>paused for today</strong> because it hit its -$2.50 daily safety limit. It will automatically resume tomorrow at <strong>00:00 UTC (5:30 AM IST)</strong>.`
-        : `Your bot started with <strong>$30.00</strong> of fake practice money. It currently has <strong>${fmtUsd(state.cash_usd)}</strong> in cash, <strong>${openPositions.length} active bet(s)</strong>, and scans Polymarket every 30 minutes automatically.`;
-
-      const pct = Math.min(100, (closed / 30) * 100);
-      document.getElementById('gateText').textContent = `${closed} / 30 finished bets` + (closed >= 30 && realized > 0 ? ' — Ready!' : '');
-      document.getElementById('gateBar').style.width = `${pct}%`;
-
-      const openBody = document.getElementById('openBody');
-      if (openPositions.length === 0) {
-        openBody.innerHTML = '<tr><td colspan="6" class="sub">No active bets right now</td></tr>';
-      } else {
-        openBody.innerHTML = openPositions.map(p => `<tr>
-          <td>${p.question}</td>
-          <td>${p.strategy === 'spread_capture' ? 'Quick Flip' : 'Safe Bond'}</td>
-          <td class="num">${fmtCents(p.entry_price)}</td>
-          <td class="num pos">${fmtCents(p.target_price)}</td>
-          <td class="num neg">${fmtCents(p.stop_price)}</td>
-          <td class="num">${fmtUsd(p.cost_usd)}</td>
-        </tr>`).join('');
+    async function loadData(isManual = false) {
+      const btn = document.getElementById('refreshBtn');
+      if (isManual && btn) {
+        btn.textContent = 'Refreshing...';
+        btn.disabled = true;
       }
+      try {
+        const bust = `?t=${Date.now()}`;
+        const [stateRes, csvRes] = await Promise.all([
+          fetch('state.json' + bust, { cache: 'no-store' }),
+          fetch('journal.csv' + bust, { cache: 'no-store' })
+        ]);
+        const state = await stateRes.json();
+        const csvText = await csvRes.text();
+        allRows = parseCsv(csvText);
 
-      const closedRows = allRows.filter(r => r.action === 'PAPER_CLOSE');
-      renderChart(closedRows);
-      renderDonut(wins, losses);
-      renderJournal();
+        const openPositions = Array.isArray(state.open_positions) ? state.open_positions : [];
+        const deployed = openPositions.reduce((s, p) => s + (Number(p.cost_usd) || 0), 0);
+        const realized = Number(state.realized_pnl) || 0;
+        const daily = Number(state.daily_pnl) || 0;
+        const closed = Number(state.closed_count) || 0;
+        const wins = Number(state.wins) || 0;
+        const losses = Number(state.losses) || 0;
 
-      const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc.replace('T', ' ').replace('Z', ' UTC') : state.daily_date;
-      document.getElementById('lastUpdated').textContent = `Last activity: ${latestTime}`;
+        document.getElementById('cash').textContent = fmtUsd(state.cash_usd);
+        document.getElementById('deployed').textContent = fmtUsd(deployed);
+
+        const rEl = document.getElementById('realizedPnl');
+        rEl.textContent = fmtUsd(realized);
+        rEl.className = 'kpi-val num ' + (realized >= 0 ? 'pos' : 'neg');
+
+        const dEl = document.getElementById('dailyPnl');
+        dEl.textContent = fmtUsd(daily);
+        dEl.className = 'kpi-val num ' + (daily >= 0 ? 'pos' : 'neg');
+
+        const paused = daily <= -2.50;
+        const dot = document.getElementById('statusDot');
+        const badge = document.getElementById('statusBadge');
+        dot.className = 'dot ' + (paused ? 'paused' : 'active');
+        badge.textContent = paused ? 'Paused (Daily Limit)' : 'Active (Scanning 24/7)';
+
+        document.getElementById('plainStatus').innerHTML = paused
+          ? `Your bot started with <strong>$30.00</strong> of fake practice money. It currently has <strong>${fmtUsd(state.cash_usd)}</strong> in cash and is <strong>paused for today</strong> because it hit its -$2.50 daily safety limit. It will automatically resume tomorrow at <strong>00:00 UTC (5:30 AM IST)</strong>.`
+          : `Your bot started with <strong>$30.00</strong> of fake practice money. It currently has <strong>${fmtUsd(state.cash_usd)}</strong> in cash, <strong>${openPositions.length} active bet(s)</strong>, and scans Polymarket every 30 minutes automatically.`;
+
+        const pct = Math.min(100, (closed / 30) * 100);
+        document.getElementById('gateText').textContent = `${closed} / 30 finished bets` + (closed >= 30 && realized > 0 ? ' — Ready!' : '');
+        document.getElementById('gateBar').style.width = `${pct}%`;
+
+        const openBody = document.getElementById('openBody');
+        if (openPositions.length === 0) {
+          openBody.innerHTML = '<tr><td colspan="6" class="sub">No active bets right now</td></tr>';
+        } else {
+          openBody.innerHTML = openPositions.map(p => `<tr>
+            <td>${p.question}</td>
+            <td>${p.strategy === 'spread_capture' ? 'Quick Flip' : 'Safe Bond'}</td>
+            <td class="num">${fmtCents(p.entry_price)}</td>
+            <td class="num pos">${fmtCents(p.target_price)}</td>
+            <td class="num neg">${fmtCents(p.stop_price)}</td>
+            <td class="num">${fmtUsd(p.cost_usd)}</td>
+          </tr>`).join('');
+        }
+
+        const closedRows = allRows.filter(r => r.action === 'PAPER_CLOSE');
+        renderChart(closedRows);
+        renderDonut(wins, losses);
+        renderJournal();
+
+        const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc.replace('T', ' ').replace('Z', ' UTC') : state.daily_date;
+        document.getElementById('lastUpdated').textContent = `Last activity: ${latestTime}`;
+
+        if (isManual && btn) {
+          btn.textContent = 'Updated ✓';
+          setTimeout(() => { btn.textContent = 'Refresh'; btn.disabled = false; }, 1400);
+        }
+      } catch (err) {
+        if (isManual && btn) {
+          btn.textContent = 'Retry';
+          btn.disabled = false;
+        }
+      }
     }
 
     loadData();
