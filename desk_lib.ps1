@@ -95,6 +95,54 @@ function Get-MarketById {
     return Invoke-RestMethod -Uri $uri -TimeoutSec 15
 }
 
+function Get-TelegramSummary {
+    param(
+        [string]$RootDir,
+        $State,
+        $Config,
+        [string[]]$Events
+    )
+    $lines = @("Polymarket Paper Desk")
+    if ($Events -and $Events.Count -gt 0) {
+        $lines += ""
+        $lines += "Events:"
+        $lines += $Events
+    }
+
+    $openCost = 0.0
+    foreach ($p in $State.open_positions) { $openCost += [double]$p.cost_usd }
+    $winRate = if ($State.closed_count -gt 0) { ($State.wins / $State.closed_count) * 100.0 } else { 0.0 }
+
+    $lines += ""
+    $lines += "Account:"
+    $lines += ("- Cash: `${0:N2} | Deployed: `${1:N2}" -f $State.cash_usd, $openCost)
+    $lines += ("- Realized PnL: `${0:N2} | Today: `${1:N2}" -f $State.realized_pnl, $State.daily_pnl)
+    $lines += ("- Closed: {0} ({1}W / {2}L, {3:N1}% win)" -f $State.closed_count, $State.wins, $State.losses, $winRate)
+    $lines += ("- Gate: {0}/30 trades" -f $State.closed_count)
+
+    if ($State.open_positions.Count -gt 0) {
+        $lines += ""
+        $lines += "Open Positions:"
+        foreach ($p in $State.open_positions) {
+            $lines += ("- [{0}] {1} @ {2:N3} (T:{3:N3} / S:{4:N3})" -f $p.strategy, $p.question, $p.entry_price, $p.target_price, $p.stop_price)
+        }
+    }
+
+    $journalPath = Join-Path $RootDir "journal.csv"
+    if (Test-Path $journalPath) {
+        $recentClosed = @(Import-Csv $journalPath | Where-Object { $_.action -eq "PAPER_CLOSE" } | Select-Object -Last 3)
+        if ($recentClosed.Count -gt 0) {
+            $lines += ""
+            $lines += "Recent Closes:"
+            foreach ($c in $recentClosed) {
+                $lines += ("- {0} | PnL: `${1} ({2})" -f $c.question, $c.pnl_usd, $c.reason)
+            }
+        }
+    }
+
+    return ($lines -join "`n")
+}
+
 function Send-TelegramAlert {
     param([string]$Message)
     $token = if ($env:TELEGRAM_BOT_TOKEN) { $env:TELEGRAM_BOT_TOKEN.Trim() } else { "" }
