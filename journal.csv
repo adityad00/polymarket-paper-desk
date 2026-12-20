@@ -29,3 +29,5 @@
 "2026-12-20T11:13:59Z","PAPER_CLOSE","spread_capture","7929945","Dota 2: Inner Circle vs Yellow Submarine - Game 1 Winner","0.73","3.08","4.2254","0","0.08","TARGET_HIT"
 "2026-12-20T11:14:05Z","PAPER_OPEN","spread_capture","7924161","Guanzate: Svyatoslav Gulin vs Giorgio Tabacco","0.3","3","10","0","0","bid=0.29 ask=0.31 target=0.32 stop=0.255"
 "2026-12-20T11:21:04Z","PAPER_OPEN","spread_capture","7937529","Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner","0.18","3","16.6667","0","0","bid=0.17 ask=0.19 target=0.2 stop=0.153"
+"2026-12-20T12:15:43Z","PAPER_CLOSE","spread_capture","7924161","Guanzate: Svyatoslav Gulin vs Giorgio Tabacco","0.32","3.2","10","0","0.2","TARGET_HIT"
+"2026-12-20T12:15:43Z","PAPER_CLOSE","spread_capture","7937529","Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner","0","0","16.6667","0","-3","STOP_LOSS"
