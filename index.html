@@ -211,6 +211,7 @@
       </div>
       <div class="header-actions">
         <div class="status-pill"><span class="dot active" id="statusDot"></span><span id="statusBadge">Checking...</span></div>
+        <div class="status-pill sub num" id="countdownPill">Next scan: --</div>
         <button id="autoBtn" class="filter-btn" onclick="toggleAutoRefresh()">Auto: ON</button>
         <button id="refreshBtn" onclick="loadData(true)">Refresh</button>
       </div>
@@ -669,6 +670,20 @@
         }
       }
     }
+
+    function updateCountdown() {
+      const now = new Date();
+      const mins = now.getUTCMinutes();
+      const secs = now.getUTCSeconds();
+      const minsToNext = (mins < 30 ? 30 - mins : 60 - mins) - 1;
+      const secsToNext = 60 - secs;
+      const mm = String(minsToNext).padStart(2, '0');
+      const ss = String(secsToNext === 60 ? 0 : secsToNext).padStart(2, '0');
+      const el = document.getElementById('countdownPill');
+      if (el) el.textContent = `Next scan: ${mm}m ${ss}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
     let autoRefresh = true;
     function toggleAutoRefresh() {

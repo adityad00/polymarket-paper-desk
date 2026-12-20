@@ -22,5 +22,13 @@
     "config": "config.json",
     "state": "state.json",
     "journal": "journal.csv"
+  },
+  {
+    "id": "wide_spread",
+    "name": "Desk D: Wide Spread Hunter",
+    "desc": "36h+ events, 4c-12c gaps, $2.50 bets, wider 25% safety stop.",
+    "config": "configs/wide_spread.json",
+    "state": "data/state_wide_spread.json",
+    "journal": "data/journal_wide_spread.csv"
   }
 ]
