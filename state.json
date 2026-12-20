@@ -1,35 +1,23 @@
-﻿{
-    "cash_usd":  24,
-    "realized_pnl":  0,
-    "daily_pnl":  0,
-    "daily_date":  "2026-12-20",
-    "open_positions":  [
-                           {
-                               "market_id":  "7937529",
-                               "token_id":  "731565422219026599944718034740395086692066847340616077005334049690656702464",
-                               "question":  "Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner",
-                               "strategy":  "spread_capture",
-                               "entry_price":  0.46,
-                               "target_price":  0.48,
-                               "stop_price":  0.391,
-                               "cost_usd":  3,
-                               "shares":  6.5217,
-                               "opened_utc":  "2026-12-20T10:55:42Z"
-                           },
-                           {
-                               "market_id":  "7929945",
-                               "token_id":  "875543874502974012145281867366123885397456334521061227031975706031386787840",
-                               "question":  "Dota 2: Inner Circle vs Yellow Submarine - Game 1 Winner",
-                               "strategy":  "spread_capture",
-                               "entry_price":  0.71,
-                               "target_price":  0.73,
-                               "stop_price":  0.6035,
-                               "cost_usd":  3,
-                               "shares":  4.2254,
-                               "opened_utc":  "2026-12-20T10:55:42Z"
-                           }
-                       ],
-    "closed_count":  0,
-    "wins":  0,
-    "losses":  0
+{
+  "cash_usd": 25.2525,
+  "realized_pnl": -1.7475,
+  "daily_pnl": -1.7475,
+  "daily_date": "2026-12-20",
+  "open_positions": [
+    {
+      "market_id": "7924161",
+      "token_id": "853545161957160088338550918416039645433504854161854927905493701257729146880",
+      "question": "Guanzate: Svyatoslav Gulin vs Giorgio Tabacco",
+      "strategy": "spread_capture",
+      "entry_price": 0.3,
+      "target_price": 0.32,
+      "stop_price": 0.255,
+      "cost_usd": 3.0,
+      "shares": 10.0,
+      "opened_utc": "2026-12-20T11:13:59Z"
+    }
+  ],
+  "closed_count": 2,
+  "wins": 1,
+  "losses": 1
 }

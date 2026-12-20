@@ -25,3 +25,6 @@
 "2026-12-20T10:55:51Z","SKIP","book","1117222","Miguel DÃ­az-Canel out as leader of Cuba by December 31?","0.0975","0","0","0","0","THIN_BOOK_DEPTH"
 "2026-12-20T10:55:51Z","PAPER_OPEN","spread_capture","7929945","Dota 2: Inner Circle vs Yellow Submarine - Game 1 Winner","0.71","3","4.2254","0","0","bid=0.7 ask=0.74 target=0.73 stop=0.6035"
 "2026-12-20T10:55:51Z","SKIP","filter","7930148","Exact Score: Any Other Score?","0","0","0","0","0","LOW_LIQUIDITY"
+"2026-12-20T11:13:59Z","PAPER_CLOSE","spread_capture","7937529","Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner","0.18","1.17","6.5217","0.0059","-1.83","STOP_LOSS"
+"2026-12-20T11:13:59Z","PAPER_CLOSE","spread_capture","7929945","Dota 2: Inner Circle vs Yellow Submarine - Game 1 Winner","0.73","3.08","4.2254","0","0.08","TARGET_HIT"
+"2026-12-20T11:14:05Z","PAPER_OPEN","spread_capture","7924161","Guanzate: Svyatoslav Gulin vs Giorgio Tabacco","0.3","3","10","0","0","bid=0.29 ask=0.31 target=0.32 stop=0.255"
