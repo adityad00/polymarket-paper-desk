@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polymarket Paper-Trading Desk</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #1f293a;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.35rem; font-weight: 700; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    button {
+      background: var(--blue); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+    }
+    button:hover { opacity: 0.9; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .warn { color: var(--amber); }
+    .section { margin-bottom: 20px; }
+    .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .progress-wrap { background: #1e2738; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { background: var(--blue); height: 100%; transition: width 0.3s ease; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      background: #1e293b; color: var(--text);
+    }
+    .badge.open { background: rgba(59,130,246,0.18); color: #60a5fa; }
+    .badge.close { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .badge.skip { background: rgba(139,155,180,0.15); color: var(--muted); }
+    .filters { display: flex; gap: 6px; }
+    .filter-btn {
+      background: #1e2738; color: var(--muted); padding: 4px 10px; font-size: 0.75rem;
+    }
+    .filter-btn.active { background: var(--blue); color: #fff; }
+    svg { width: 100%; height: 160px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Polymarket Paper-Trading Desk</h1>
+        <div class="sub" id="lastUpdated">Loading latest state...</div>
+      </div>
+      <button onclick="loadData()">Refresh</button>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Free Cash</div>
+        <div class="value" id="cash">--</div>
+      </div>
+      <div class="card">
+        <div class="label">Deployed</div>
+        <div class="value" id="deployed">--</div>
+      </div>
+      <div class="card">
+        <div class="label">Realized PnL</div>
+        <div class="value" id="realizedPnl">--</div>
+      </div>
+      <div class="card">
+        <div class="label">Today PnL</div>
+        <div class="value" id="dailyPnl">--</div>
+      </div>
+      <div class="card">
+        <div class="label">Win Rate</div>
+        <div class="value" id="winRate">--</div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="section-title">
+        <span>Live Graduation Gate (Target: 30+ closed trades &amp; positive PnL)</span>
+        <span id="gateText" class="sub">0 / 30</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="gateBar" style="width: 0%"></div></div>
+    </div>
+
+    <div class="card section">
+      <div class="section-title"><span>Cumulative Realized PnL</span></div>
+      <svg id="pnlChart" viewBox="0 0 800 160" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card section">
+      <div class="section-title"><span>Open Paper Positions</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Strategy</th><th>Market</th><th>Entry</th><th>Target</th><th>Stop</th><th>Size</th><th>Opened (UTC)</th></tr>
+          </thead>
+          <tbody id="openBody"><tr><td colspan="7" class="sub">No open positions</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="section-title">
+        <span>Trade Journal</span>
+        <div class="filters">
+          <button class="filter-btn active" onclick="setFilter('TRADES', this)">Trades Only</button>
+          <button class="filter-btn" onclick="setFilter('CLOSE', this)">Closed</button>
+          <button class="filter-btn" onclick="setFilter('ALL', this)">All (incl. Skips)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time (UTC)</th><th>Action</th><th>Strategy</th><th>Market</th><th>Price</th><th>Size</th><th>PnL</th><th>Reason</th></tr>
+          </thead>
+          <tbody id="journalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allRows = [];
+    let currentFilter = 'TRADES';
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = parseCsvLine(lines[0]);
+      return lines.slice(1).map(line => {
+        const vals = parseCsvLine(line);
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = vals[i] ?? '');
+        return obj;
+      });
+    }
+
+    function parseCsvLine(line) {
+      const res = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          res.push(cur); cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      res.push(cur);
+      return res;
+    }
+
+    function fmtUsd(n) {
+      const num = Number(n) || 0;
+      const sign = num < 0 ? '-' : '';
+      return `${sign}$${Math.abs(num).toFixed(2)}`;
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderJournal();
+    }
+
+    function renderJournal() {
+      let rows = [...allRows].reverse();
+      if (currentFilter === 'TRADES') rows = rows.filter(r => r.action !== 'SKIP');
+      else if (currentFilter === 'CLOSE') rows = rows.filter(r => r.action === 'PAPER_CLOSE');
+
+      const tbody = document.getElementById('journalBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="sub">No matching journal entries</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.slice(0, 80).map(r => {
+        const badgeCls = r.action === 'PAPER_OPEN' ? 'open' : (r.action === 'PAPER_CLOSE' ? 'close' : 'skip');
+        const pnlNum = Number(r.pnl_usd) || 0;
+        const pnlCls = r.action === 'PAPER_CLOSE' ? (pnlNum >= 0 ? 'pos' : 'neg') : '';
+        return `<tr>
+          <td class="sub">${r.timestamp_utc.replace('T', ' ').replace('Z', '')}</td>
+          <td><span class="badge ${badgeCls}">${r.action}</span></td>
+          <td>${r.strategy}</td>
+          <td>${r.question}</td>
+          <td>${r.price}</td>
+          <td>${fmtUsd(r.size_usd)}</td>
+          <td class="${pnlCls}">${r.action === 'PAPER_CLOSE' ? fmtUsd(pnlNum) : '--'}</td>
+          <td class="sub">${r.reason}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderChart(closedRows) {
+      const svg = document.getElementById('pnlChart');
+      let cum = 0;
+      const pts = [0];
+      closedRows.forEach(r => { cum += Number(r.pnl_usd) || 0; pts.push(cum); });
+      const min = Math.min(...pts, -1);
+      const max = Math.max(...pts, 1);
+      const range = max - min || 1;
+      const w = 800, h = 160, pad = 16;
+      const zeroY = h - pad - ((0 - min) / range) * (h - pad * 2);
+
+      const coords = pts.map((v, i) => {
+        const x = pad + (i / Math.max(pts.length - 1, 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / range) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      const stroke = cum >= 0 ? '#22c55e' : '#ef4444';
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${zeroY.toFixed(1)}" x2="${w - pad}" y2="${zeroY.toFixed(1)}" stroke="#2b374d" stroke-dasharray="4 4" />
+        <polyline fill="none" stroke="${stroke}" stroke-width="3" points="${coords}" />
+      `;
+    }
+
+    async function loadData() {
+      const bust = `?t=${Date.now()}`;
+      const [stateRes, csvRes] = await Promise.all([
+        fetch('state.json' + bust),
+        fetch('journal.csv' + bust)
+      ]);
+      const state = await stateRes.json();
+      const csvText = await csvRes.text();
+      allRows = parseCsv(csvText);
+
+      const openPositions = Array.isArray(state.open_positions) ? state.open_positions : [];
+      const deployed = openPositions.reduce((s, p) => s + (Number(p.cost_usd) || 0), 0);
+      const realized = Number(state.realized_pnl) || 0;
+      const daily = Number(state.daily_pnl) || 0;
+      const closed = Number(state.closed_count) || 0;
+      const wins = Number(state.wins) || 0;
+      const losses = Number(state.losses) || 0;
+      const winRate = closed > 0 ? ((wins / closed) * 100).toFixed(1) + '%' : '--';
+
+      document.getElementById('cash').textContent = fmtUsd(state.cash_usd);
+      document.getElementById('deployed').textContent = fmtUsd(deployed);
+
+      const rEl = document.getElementById('realizedPnl');
+      rEl.textContent = fmtUsd(realized);
+      rEl.className = 'value ' + (realized >= 0 ? 'pos' : 'neg');
+
+      const dEl = document.getElementById('dailyPnl');
+      dEl.textContent = fmtUsd(daily);
+      dEl.className = 'value ' + (daily >= 0 ? 'pos' : 'neg');
+
+      document.getElementById('winRate').textContent = `${winRate} (${wins}W/${losses}L)`;
+
+      const pct = Math.min(100, (closed / 30) * 100);
+      document.getElementById('gateText').textContent = `${closed} / 30 closed trades` + (closed >= 30 && realized > 0 ? ' — READY' : '');
+      document.getElementById('gateBar').style.width = `${pct}%`;
+
+      const openBody = document.getElementById('openBody');
+      if (openPositions.length === 0) {
+        openBody.innerHTML = '<tr><td colspan="7" class="sub">No open positions</td></tr>';
+      } else {
+        openBody.innerHTML = openPositions.map(p => `<tr>
+          <td>${p.strategy}</td>
+          <td>${p.question}</td>
+          <td>${Number(p.entry_price).toFixed(3)}</td>
+          <td class="pos">${Number(p.target_price).toFixed(3)}</td>
+          <td class="neg">${Number(p.stop_price).toFixed(3)}</td>
+          <td>${fmtUsd(p.cost_usd)}</td>
+          <td class="sub">${(p.opened_utc || '').replace('T', ' ').replace('Z', '')}</td>
+        </tr>`).join('');
+      }
+
+      const closedRows = allRows.filter(r => r.action === 'PAPER_CLOSE');
+      renderChart(closedRows);
+      renderJournal();
+
+      const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc : state.daily_date;
+      document.getElementById('lastUpdated').textContent = `Last journal activity: ${latestTime} | UTC Day: ${state.daily_date}`;
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

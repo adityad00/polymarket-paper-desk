@@ -140,6 +140,9 @@ function Get-TelegramSummary {
         }
     }
 
+    $lines += ""
+    $lines += "Dashboard: https://adityad00.github.io/polymarket-paper-desk/"
+
     return ($lines -join "`n")
 }
 
