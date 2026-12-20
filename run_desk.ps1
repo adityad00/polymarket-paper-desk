@@ -38,6 +38,9 @@ foreach ($pos in $state.open_positions) {
         $exitPrice = $currentBid
         $feePct = 0.0
 
+        $maxHoldHrs = if ($config.spread_capture.max_hold_hours) { [double]$config.spread_capture.max_hold_hours } else { 72.0 }
+        $heldHrs = if ($pos.opened_utc) { ((Get-Date).ToUniversalTime() - ([datetime]$pos.opened_utc).ToUniversalTime()).TotalHours } else { 0.0 }
+
         if ($mkt.closed -eq $true) {
             $prices = $mkt.outcomePrices | ConvertFrom-Json
             $exitPrice = [double]$prices[0]
@@ -49,6 +52,10 @@ foreach ($pos in $state.open_positions) {
         } elseif ($currentBid -le [double]$pos.stop_price) {
             $exitPrice = $currentBid
             $exitReason = "STOP_LOSS"
+            $feePct = 0.005
+        } elseif ($pos.strategy -eq "spread_capture" -and $heldHrs -ge $maxHoldHrs) {
+            $exitPrice = $currentBid
+            $exitReason = "TIME_STOP_72H"
             $feePct = 0.005
         }
 

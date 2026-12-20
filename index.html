@@ -400,6 +400,7 @@
       if (r.action === 'PAPER_CLOSE') {
         if (r.reason === 'TARGET_HIT') return 'Sold at our profit goal!';
         if (r.reason === 'STOP_LOSS') return 'Safety stop triggered — exited early to limit loss.';
+        if (r.reason === 'TIME_STOP_72H') return '72-hour time-stop — freed up cash for fresher bets.';
         if (r.reason === 'MARKET_RESOLVED') return 'Event finished and settled automatically.';
         return r.reason;
       }
@@ -654,7 +655,13 @@
         }));
 
         if (!selectedDeskId && allDesksData.length > 0) {
-          selectedDeskId = allDesksData[0].id;
+          const sorted = [...allDesksData].sort((a, b) => {
+            const actA = (a.state.open_positions?.length || 0) + (Number(a.state.closed_count) || 0);
+            const actB = (b.state.open_positions?.length || 0) + (Number(b.state.closed_count) || 0);
+            if (actB !== actA) return actB - actA;
+            return (Number(b.state.realized_pnl) || 0) - (Number(a.state.realized_pnl) || 0);
+          });
+          selectedDeskId = sorted[0].id;
         }
         renderLeaderboard();
         renderSelectedDesk();
