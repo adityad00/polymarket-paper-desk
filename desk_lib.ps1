@@ -257,7 +257,11 @@ SKIP: <short reason>
 function Get-OrderBookSummary {
     param([string]$TokenId)
     $uri = "https://clob.polymarket.com/book?token_id=$TokenId"
-    $book = Invoke-RestMethod -Uri $uri -TimeoutSec 15
+    try {
+        $book = Invoke-RestMethod -Uri $uri -TimeoutSec 15
+    } catch {
+        return $null
+    }
     if (-not $book.bids -or -not $book.asks -or $book.bids.Count -eq 0 -or $book.asks.Count -eq 0) {
         return $null
     }
