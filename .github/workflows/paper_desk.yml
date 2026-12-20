@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: paper-desk
+  cancel-in-progress: false
+
 jobs:
   run-paper-desk:
     runs-on: ubuntu-latest
@@ -33,6 +37,7 @@ jobs:
           git add state.json journal.csv
           if ! git diff --cached --quiet; then
             git commit -m "chore: update paper-trading state and journal [skip ci]"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."
