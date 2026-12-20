@@ -104,16 +104,8 @@ function Send-TelegramAlert {
     }
     try {
         $uri = "https://api.telegram.org/bot$token/sendMessage"
-        $payload = @{
-            chat_id = $chatId
-            text    = $Message
-        } | ConvertTo-Json -Compress
-
         if ($IsLinux -or $IsMacOS) {
-            $tmp = [System.IO.Path]::GetTempFileName()
-            [System.IO.File]::WriteAllText($tmp, $payload, [System.Text.Encoding]::UTF8)
-            $resp = (& curl -4 -sS -X POST $uri -H "Content-Type: application/json" --data-binary "@$tmp" 2>&1) -join "`n"
-            Remove-Item $tmp -ErrorAction SilentlyContinue
+            $resp = (& curl -4 -sS -X POST $uri --form-string "chat_id=$chatId" --form-string "text=$Message" 2>&1) -join "`n"
             if ($LASTEXITCODE -ne 0) {
                 Write-Warning "Telegram curl failed: $resp"
                 return
@@ -126,6 +118,10 @@ function Send-TelegramAlert {
             }
         } else {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $payload = @{
+                chat_id = $chatId
+                text    = $Message
+            } | ConvertTo-Json -Compress
             $respObj = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 10
             if ($respObj.ok -eq $true) {
                 Write-Output "Telegram notification sent."

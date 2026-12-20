@@ -92,7 +92,7 @@ if ($state.daily_pnl -le (-1.0 * [double]$config.daily_loss_limit_usd)) {
     Save-DeskState -RootDir $RootDir -State $state
     if ($alertLines.Count -gt 0 -or $NotifyAlways) {
         $alertLines += ("Daily loss limit reached (`${0:N2}). New entries paused until next UTC day. Cash: `${1:N2}" -f $state.daily_pnl, $state.cash_usd)
-        Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
+        Send-TelegramAlert -Message ("Polymarket Paper Desk`n" + ($alertLines -join "`n"))
     }
     exit 0
 }
@@ -101,7 +101,7 @@ if ($state.open_positions.Count -ge [int]$config.max_open_positions) {
     Save-DeskState -RootDir $RootDir -State $state
     if ($alertLines.Count -gt 0 -or $NotifyAlways) {
         $alertLines += ("Max open positions ({0}/{1}). Cash: `${2:N2} | Realized PnL: `${3:N2}" -f $state.open_positions.Count, $config.max_open_positions, $state.cash_usd, $state.realized_pnl)
-        Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
+        Send-TelegramAlert -Message ("Polymarket Paper Desk`n" + ($alertLines -join "`n"))
     }
     exit 0
 }
@@ -239,5 +239,5 @@ $summaryLine = ("Scan complete: Opened {0} paper trades, skipped {1} markets. Ca
 Write-Output $summaryLine
 if ($alertLines.Count -gt 0 -or $NotifyAlways) {
     $alertLines += $summaryLine
-    Send-TelegramAlert -Message ("<b>Polymarket Paper Desk</b>`n" + ($alertLines -join "`n"))
+    Send-TelegramAlert -Message ("Polymarket Paper Desk`n" + ($alertLines -join "`n"))
 }
