@@ -97,30 +97,39 @@ function Get-MarketById {
 
 function Send-TelegramAlert {
     param([string]$Message)
-    $token = $env:TELEGRAM_BOT_TOKEN
-    $chatId = $env:TELEGRAM_CHAT_ID
+    $token = if ($env:TELEGRAM_BOT_TOKEN) { $env:TELEGRAM_BOT_TOKEN.Trim() } else { "" }
+    $chatId = if ($env:TELEGRAM_CHAT_ID) { $env:TELEGRAM_CHAT_ID.Trim() } else { "" }
     if ([string]::IsNullOrWhiteSpace($token) -or [string]::IsNullOrWhiteSpace($chatId)) {
         return
     }
     try {
         $uri = "https://api.telegram.org/bot$token/sendMessage"
         $payload = @{
-            chat_id    = $chatId
-            text       = $Message
-            parse_mode = "HTML"
+            chat_id = $chatId
+            text    = $Message
         } | ConvertTo-Json -Compress
 
         if ($IsLinux -or $IsMacOS) {
             $tmp = [System.IO.Path]::GetTempFileName()
             [System.IO.File]::WriteAllText($tmp, $payload, [System.Text.Encoding]::UTF8)
-            $resp = & curl -4 -sS -X POST $uri -H "Content-Type: application/json" --data-binary "@$tmp" 2>&1
+            $resp = (& curl -4 -sS -X POST $uri -H "Content-Type: application/json" --data-binary "@$tmp" 2>&1) -join "`n"
             Remove-Item $tmp -ErrorAction SilentlyContinue
             if ($LASTEXITCODE -ne 0) {
                 Write-Warning "Telegram curl failed: $resp"
+                return
+            }
+            $respObj = $resp | ConvertFrom-Json -ErrorAction SilentlyContinue
+            if (-not $respObj -or $respObj.ok -ne $true) {
+                Write-Warning "Telegram API error: $resp"
+            } else {
+                Write-Output "Telegram notification sent."
             }
         } else {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 10 | Out-Null
+            $respObj = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 10
+            if ($respObj.ok -eq $true) {
+                Write-Output "Telegram notification sent."
+            }
         }
     } catch {
         Write-Warning "Telegram notification failed: $($_.Exception.Message)"
