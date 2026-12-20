@@ -162,7 +162,7 @@ if ($canScan) {
             -and $book.spread -ge [double]$sc.min_spread -and $book.spread -le [double]$sc.max_spread `
             -and $book.mid -ge [double]$sc.min_mid -and $book.mid -le [double]$sc.max_mid) {
             $chosenStrategy = "spread_capture"
-            $entryPrice = [math]::Round($book.best_bid + 0.01, 4)
+            $entryPrice = if ($book.spread -ge 0.02) { [math]::Round($book.best_bid + 0.01, 4) } else { [math]::Round($book.best_bid, 4) }
             $targetPrice = [math]::Round([math]::Max($entryPrice + 0.02, $book.best_ask - 0.01), 4)
             $stopPrice = [math]::Round($entryPrice * (1.0 - [double]$sc.stop_loss_pct), 4)
         }

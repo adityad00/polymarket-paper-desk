@@ -91,9 +91,21 @@ function Write-JournalRow {
 }
 
 function Get-ActiveMarkets {
-    param([int]$Limit = 40)
-    $uri = "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=$Limit&order=volume24hr&ascending=false"
-    return Invoke-RestMethod -Uri $uri -TimeoutSec 15
+    param([int]$Limit = 100)
+    $u1 = "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=$Limit&order=volume24hr&ascending=false"
+    $u2 = "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=$Limit&order=liquidityNum&ascending=false"
+    $m1 = Invoke-RestMethod -Uri $u1 -TimeoutSec 15
+    $m2 = Invoke-RestMethod -Uri $u2 -TimeoutSec 15
+    $seen = @{}
+    $all = @()
+    foreach ($m in ($m1 + $m2)) {
+        $id = [string]$m.id
+        if (-not $seen.ContainsKey($id)) {
+            $seen[$id] = $true
+            $all += $m
+        }
+    }
+    return $all
 }
 
 function Get-MarketById {
