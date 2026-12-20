@@ -4,14 +4,14 @@ Shared helper library for the Polymarket Paper-Trading Desk.
 #>
 
 function Get-DeskConfig {
-    param([string]$RootDir)
-    $path = Join-Path $RootDir "config.json"
+    param([string]$RootDir, [string]$ConfigPath = "config.json")
+    $path = Join-Path $RootDir $ConfigPath
     return Get-Content -Path $path -Raw -Encoding UTF8 | ConvertFrom-Json
 }
 
 function Get-DeskState {
-    param([string]$RootDir, $Config)
-    $path = Join-Path $RootDir "state.json"
+    param([string]$RootDir, $Config, [string]$StatePath = "state.json")
+    $path = Join-Path $RootDir $StatePath
     if (-not (Test-Path $path)) {
         $init = [PSCustomObject]@{
             cash_usd        = [double]$Config.starting_cash_usd
@@ -23,17 +23,15 @@ function Get-DeskState {
             wins            = 0
             losses          = 0
         }
-        Save-DeskState -RootDir $RootDir -State $init
+        Save-DeskState -RootDir $RootDir -State $init -StatePath $StatePath
         return $init
     }
     $state = Get-Content -Path $path -Raw -Encoding UTF8 | ConvertFrom-Json
-    # Ensure open_positions is always an array
     if ($null -eq $state.open_positions) {
         $state.open_positions = @()
     } else {
         $state.open_positions = @($state.open_positions)
     }
-    # Reset daily PnL on new UTC day
     $today = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd")
     if ($state.daily_date -ne $today) {
         $state.daily_date = $today
@@ -43,8 +41,12 @@ function Get-DeskState {
 }
 
 function Save-DeskState {
-    param([string]$RootDir, $State)
-    $path = Join-Path $RootDir "state.json"
+    param([string]$RootDir, $State, [string]$StatePath = "state.json")
+    $path = Join-Path $RootDir $StatePath
+    $parent = Split-Path -Parent $path
+    if ($parent -and -not (Test-Path $parent)) {
+        New-Item -ItemType Directory -Force -Path $parent | Out-Null
+    }
     $State | ConvertTo-Json -Depth 6 | Set-Content -Path $path -Encoding UTF8
 }
 
@@ -60,9 +62,14 @@ function Write-JournalRow {
         [double]$Shares,
         [double]$FeeUsd,
         [double]$PnlUsd,
-        [string]$Reason
+        [string]$Reason,
+        [string]$JournalPath = "journal.csv"
     )
-    $path = Join-Path $RootDir "journal.csv"
+    $path = Join-Path $RootDir $JournalPath
+    $parent = Split-Path -Parent $path
+    if ($parent -and -not (Test-Path $parent)) {
+        New-Item -ItemType Directory -Force -Path $parent | Out-Null
+    }
     $row = [PSCustomObject]@{
         timestamp_utc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
         action        = $Action

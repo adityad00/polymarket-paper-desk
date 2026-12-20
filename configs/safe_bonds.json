@@ -1,0 +1,32 @@
+{
+  "starting_cash_usd": 30.0,
+  "max_position_usd": 3.0,
+  "max_open_positions": 3,
+  "daily_loss_limit_usd": 2.5,
+  "min_liquidity_usd": 5000.0,
+  "min_volume_24h_usd": 2000.0,
+  "min_book_depth_usd": 50.0,
+  "spread_capture": {
+    "enabled": false,
+    "min_spread": 0.02,
+    "max_spread": 0.08,
+    "min_mid": 0.15,
+    "max_mid": 0.85,
+    "min_hours_to_end": 24,
+    "stop_loss_pct": 0.15,
+    "maker_fee_pct": 0.0,
+    "taker_fee_pct": 0.005
+  },
+  "high_prob_bond": {
+    "enabled": true,
+    "min_liquidity_usd": 15000.0,
+    "min_ask": 0.93,
+    "max_ask": 0.98,
+    "max_days_to_end": 7,
+    "stop_loss_pct": 0.10,
+    "maker_fee_pct": 0.0,
+    "taker_fee_pct": 0.005
+  },
+  "scan_limit": 50,
+  "kill_switch": false
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "safe_bonds",
+    "name": "Desk A: Safe Bonds",
+    "desc": "Buys near-certain 93c-98c tickets resolving within 7 days.",
+    "config": "configs/safe_bonds.json",
+    "state": "data/state_safe_bonds.json",
+    "journal": "data/journal_safe_bonds.csv"
+  },
+  {
+    "id": "conservative_flip",
+    "name": "Desk B: Conservative Flip",
+    "desc": "24h+ events, smaller $2 bets, wider 20% safety stop.",
+    "config": "configs/conservative_flip.json",
+    "state": "data/state_conservative_flip.json",
+    "journal": "data/journal_conservative_flip.csv"
+  },
+  {
+    "id": "active_ai",
+    "name": "Desk C: Active Flip + AI",
+    "desc": "12h+ events, $3 bets, 15% stop + Gemini AI rule-checker.",
+    "config": "config.json",
+    "state": "state.json",
+    "journal": "journal.csv"
+  }
+]

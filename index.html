@@ -179,6 +179,24 @@
       font-size: 0.76rem; box-shadow: none; border: 1px solid var(--border);
     }
     .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .desk-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .desk-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; cursor: pointer; transition: all 0.18s ease;
+    }
+    .desk-card:hover { border-color: rgba(59, 130, 246, 0.45); transform: translateY(-1px); }
+    .desk-card.selected {
+      border-color: var(--blue); background: linear-gradient(135deg, rgba(30, 58, 138, 0.28), var(--card));
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+    .desk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .desk-name { font-weight: 700; font-size: 0.94rem; }
+    .desk-stats { display: flex; gap: 14px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+    .desk-stats strong { color: var(--text); }
   </style>
 </head>
 <body>
@@ -196,6 +214,14 @@
         <button id="refreshBtn" onclick="loadData(true)">Refresh</button>
       </div>
     </header>
+
+    <div class="section">
+      <div class="section-title">
+        <span>Strategy Leaderboard (Click a Desk to Inspect)</span>
+        <span class="info-tip" data-tip="All 3 strategies run in parallel with $30.00 each on the same live Polymarket data so you can compare which rules perform best.">?</span>
+      </div>
+      <div class="desk-grid" id="deskGrid"></div>
+    </div>
 
     <div class="hero-banner">
       <div class="hero-tag">Live Summary</div>
@@ -318,6 +344,8 @@
   </div>
 
   <script>
+    let allDesksData = [];
+    let selectedDeskId = null;
     let allRows = [];
     let currentFilter = 'TRADES';
 
@@ -509,6 +537,99 @@
       });
     }
 
+    function selectDesk(id) {
+      selectedDeskId = id;
+      renderLeaderboard();
+      renderSelectedDesk();
+    }
+
+    function renderLeaderboard() {
+      const grid = document.getElementById('deskGrid');
+      grid.innerHTML = allDesksData.map(d => {
+        const s = d.state;
+        const realized = Number(s.realized_pnl) || 0;
+        const closed = Number(s.closed_count) || 0;
+        const wins = Number(s.wins) || 0;
+        const wr = closed > 0 ? Math.round((wins / closed) * 100) + '%' : '--';
+        const sel = d.id === selectedDeskId ? 'selected' : '';
+        const pnlCls = realized >= 0 ? 'pos' : 'neg';
+        return `<div class="desk-card ${sel}" onclick="selectDesk('${d.id}')">
+          <div class="desk-top">
+            <span class="desk-name">${d.name}</span>
+            <span class="num ${pnlCls}" style="font-weight:700">${fmtUsd(realized)}</span>
+          </div>
+          <div class="sub" style="font-size:0.78rem">${d.desc}</div>
+          <div class="desk-stats num">
+            <span>Cash: <strong>${fmtUsd(s.cash_usd)}</strong></span>
+            <span>Win: <strong>${wr}</strong></span>
+            <span>Bets: <strong>${closed}/30</strong></span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderSelectedDesk() {
+      const d = allDesksData.find(x => x.id === selectedDeskId) || allDesksData[0];
+      if (!d) return;
+      const state = d.state;
+      allRows = d.rows;
+
+      const openPositions = Array.isArray(state.open_positions) ? state.open_positions : [];
+      const deployed = openPositions.reduce((s, p) => s + (Number(p.cost_usd) || 0), 0);
+      const realized = Number(state.realized_pnl) || 0;
+      const daily = Number(state.daily_pnl) || 0;
+      const closed = Number(state.closed_count) || 0;
+      const wins = Number(state.wins) || 0;
+      const losses = Number(state.losses) || 0;
+
+      document.getElementById('cash').textContent = fmtUsd(state.cash_usd);
+      document.getElementById('deployed').textContent = fmtUsd(deployed);
+
+      const rEl = document.getElementById('realizedPnl');
+      rEl.textContent = fmtUsd(realized);
+      rEl.className = 'kpi-val num ' + (realized >= 0 ? 'pos' : 'neg');
+
+      const dEl = document.getElementById('dailyPnl');
+      dEl.textContent = fmtUsd(daily);
+      dEl.className = 'kpi-val num ' + (daily >= 0 ? 'pos' : 'neg');
+
+      const paused = daily <= -2.50;
+      const dot = document.getElementById('statusDot');
+      const badge = document.getElementById('statusBadge');
+      dot.className = 'dot ' + (paused ? 'paused' : 'active');
+      badge.textContent = paused ? `${d.name}: Paused` : `${d.name}: Active`;
+
+      document.getElementById('plainStatus').innerHTML = paused
+        ? `Viewing <strong>${d.name}</strong>. It started with <strong>$30.00</strong>, has <strong>${fmtUsd(state.cash_usd)}</strong> in cash, and is <strong>paused for today</strong> after hitting its -$2.50 daily safety limit (resumes 00:00 UTC / 5:30 AM IST).`
+        : `Viewing <strong>${d.name}</strong>. It started with <strong>$30.00</strong>, has <strong>${fmtUsd(state.cash_usd)}</strong> in cash, <strong>${openPositions.length} active bet(s)</strong>, and scans Polymarket every 30 minutes.`;
+
+      const pct = Math.min(100, (closed / 30) * 100);
+      document.getElementById('gateText').textContent = `${closed} / 30 finished bets` + (closed >= 30 && realized > 0 ? ' — Ready!' : '');
+      document.getElementById('gateBar').style.width = `${pct}%`;
+
+      const openBody = document.getElementById('openBody');
+      if (openPositions.length === 0) {
+        openBody.innerHTML = '<tr><td colspan="6" class="sub">No active bets right now</td></tr>';
+      } else {
+        openBody.innerHTML = openPositions.map(p => `<tr>
+          <td>${p.question}</td>
+          <td>${p.strategy === 'spread_capture' ? 'Quick Flip' : 'Safe Bond'}</td>
+          <td class="num">${fmtCents(p.entry_price)}</td>
+          <td class="num pos">${fmtCents(p.target_price)}</td>
+          <td class="num neg">${fmtCents(p.stop_price)}</td>
+          <td class="num">${fmtUsd(p.cost_usd)}</td>
+        </tr>`).join('');
+      }
+
+      const closedRows = allRows.filter(r => r.action === 'PAPER_CLOSE');
+      renderChart(closedRows);
+      renderDonut(wins, losses);
+      renderJournal();
+
+      const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc.replace('T', ' ').replace('Z', ' UTC') : state.daily_date;
+      document.getElementById('lastUpdated').textContent = `Last activity (${d.name}): ${latestTime}`;
+    }
+
     async function loadData(isManual = false) {
       const btn = document.getElementById('refreshBtn');
       if (isManual && btn) {
@@ -517,68 +638,24 @@
       }
       try {
         const bust = `?t=${Date.now()}`;
-        const [stateRes, csvRes] = await Promise.all([
-          fetch('state.json' + bust, { cache: 'no-store' }),
-          fetch('journal.csv' + bust, { cache: 'no-store' })
-        ]);
-        const state = await stateRes.json();
-        const csvText = await csvRes.text();
-        allRows = parseCsv(csvText);
+        const desksRes = await fetch('desks.json' + bust, { cache: 'no-store' });
+        const desks = await desksRes.json();
 
-        const openPositions = Array.isArray(state.open_positions) ? state.open_positions : [];
-        const deployed = openPositions.reduce((s, p) => s + (Number(p.cost_usd) || 0), 0);
-        const realized = Number(state.realized_pnl) || 0;
-        const daily = Number(state.daily_pnl) || 0;
-        const closed = Number(state.closed_count) || 0;
-        const wins = Number(state.wins) || 0;
-        const losses = Number(state.losses) || 0;
+        allDesksData = await Promise.all(desks.map(async d => {
+          const [sRes, jRes] = await Promise.all([
+            fetch(d.state + bust, { cache: 'no-store' }),
+            fetch(d.journal + bust, { cache: 'no-store' }).catch(() => null)
+          ]);
+          const state = sRes.ok ? await sRes.json() : { cash_usd: 30, realized_pnl: 0, daily_pnl: 0, closed_count: 0, wins: 0, losses: 0, open_positions: [] };
+          const csvText = (jRes && jRes.ok) ? await jRes.text() : '';
+          return { ...d, state, rows: parseCsv(csvText) };
+        }));
 
-        document.getElementById('cash').textContent = fmtUsd(state.cash_usd);
-        document.getElementById('deployed').textContent = fmtUsd(deployed);
-
-        const rEl = document.getElementById('realizedPnl');
-        rEl.textContent = fmtUsd(realized);
-        rEl.className = 'kpi-val num ' + (realized >= 0 ? 'pos' : 'neg');
-
-        const dEl = document.getElementById('dailyPnl');
-        dEl.textContent = fmtUsd(daily);
-        dEl.className = 'kpi-val num ' + (daily >= 0 ? 'pos' : 'neg');
-
-        const paused = daily <= -2.50;
-        const dot = document.getElementById('statusDot');
-        const badge = document.getElementById('statusBadge');
-        dot.className = 'dot ' + (paused ? 'paused' : 'active');
-        badge.textContent = paused ? 'Paused (Daily Limit)' : 'Active (Scanning 24/7)';
-
-        document.getElementById('plainStatus').innerHTML = paused
-          ? `Your bot started with <strong>$30.00</strong> of fake practice money. It currently has <strong>${fmtUsd(state.cash_usd)}</strong> in cash and is <strong>paused for today</strong> because it hit its -$2.50 daily safety limit. It will automatically resume tomorrow at <strong>00:00 UTC (5:30 AM IST)</strong>.`
-          : `Your bot started with <strong>$30.00</strong> of fake practice money. It currently has <strong>${fmtUsd(state.cash_usd)}</strong> in cash, <strong>${openPositions.length} active bet(s)</strong>, and scans Polymarket every 30 minutes automatically.`;
-
-        const pct = Math.min(100, (closed / 30) * 100);
-        document.getElementById('gateText').textContent = `${closed} / 30 finished bets` + (closed >= 30 && realized > 0 ? ' — Ready!' : '');
-        document.getElementById('gateBar').style.width = `${pct}%`;
-
-        const openBody = document.getElementById('openBody');
-        if (openPositions.length === 0) {
-          openBody.innerHTML = '<tr><td colspan="6" class="sub">No active bets right now</td></tr>';
-        } else {
-          openBody.innerHTML = openPositions.map(p => `<tr>
-            <td>${p.question}</td>
-            <td>${p.strategy === 'spread_capture' ? 'Quick Flip' : 'Safe Bond'}</td>
-            <td class="num">${fmtCents(p.entry_price)}</td>
-            <td class="num pos">${fmtCents(p.target_price)}</td>
-            <td class="num neg">${fmtCents(p.stop_price)}</td>
-            <td class="num">${fmtUsd(p.cost_usd)}</td>
-          </tr>`).join('');
+        if (!selectedDeskId && allDesksData.length > 0) {
+          selectedDeskId = allDesksData[0].id;
         }
-
-        const closedRows = allRows.filter(r => r.action === 'PAPER_CLOSE');
-        renderChart(closedRows);
-        renderDonut(wins, losses);
-        renderJournal();
-
-        const latestTime = allRows.length > 0 ? allRows[allRows.length - 1].timestamp_utc.replace('T', ' ').replace('Z', ' UTC') : state.daily_date;
-        document.getElementById('lastUpdated').textContent = `Last activity: ${latestTime}`;
+        renderLeaderboard();
+        renderSelectedDesk();
 
         if (isManual && btn) {
           btn.textContent = 'Updated ✓';
