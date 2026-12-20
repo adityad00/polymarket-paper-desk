@@ -1,0 +1,4 @@
+# Keep local secrets out of git if you ever add them later
+.env
+*.key
+*.pem

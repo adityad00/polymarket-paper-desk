@@ -1,0 +1,36 @@
+name: Polymarket Paper-Trading Desk
+
+on:
+  schedule:
+    # Runs every 30 minutes (~480 mins/month on ubuntu-latest, well within the 2,000 free private-repo minutes)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-paper-desk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run paper-trading scan and settlement
+        shell: pwsh
+        run: |
+          ./run_desk.ps1
+          Write-Output ""
+          ./report.ps1
+
+      - name: Commit updated state and journal
+        run: |
+          git config user.name "paper-desk-bot"
+          git config user.email "paper-desk-bot@users.noreply.github.com"
+          git add state.json journal.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update paper-trading state and journal [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
