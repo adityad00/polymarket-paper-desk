@@ -1,0 +1,22 @@
+name: Weekly AI Coach Review
+
+on:
+  schedule:
+    # Every Sunday at 12:00 UTC (5:30 PM IST)
+    - cron: '0 12 * * 0'
+  workflow_dispatch:
+
+jobs:
+  weekly-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run weekly AI coach review
+        shell: pwsh
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ./weekly_review.ps1

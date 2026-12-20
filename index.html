@@ -211,6 +211,7 @@
       </div>
       <div class="header-actions">
         <div class="status-pill"><span class="dot active" id="statusDot"></span><span id="statusBadge">Checking...</span></div>
+        <button id="autoBtn" class="filter-btn" onclick="toggleAutoRefresh()">Auto: ON</button>
         <button id="refreshBtn" onclick="loadData(true)">Refresh</button>
       </div>
     </header>
@@ -438,7 +439,7 @@
         return `<tr>
           <td class="sub num">${r.timestamp_utc.replace('T', ' ').replace('Z', '')}</td>
           <td><span class="badge ${badgeCls}">${actionLabel}</span></td>
-          <td>${r.question}</td>
+          <td><a href="https://polymarket.com/markets?_q=${encodeURIComponent(r.question)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px dashed rgba(148,163,184,0.35)">${r.question}</a></td>
           <td class="num">${Number(r.price) > 0 ? fmtCents(r.price) : '0¢'}</td>
           <td class="num">${fmtUsd(r.size_usd)}</td>
           <td class="num ${pnlCls}">${r.action === 'PAPER_CLOSE' ? fmtUsd(pnlNum) : '--'}</td>
@@ -612,7 +613,7 @@
         openBody.innerHTML = '<tr><td colspan="6" class="sub">No active bets right now</td></tr>';
       } else {
         openBody.innerHTML = openPositions.map(p => `<tr>
-          <td>${p.question}</td>
+          <td><a href="https://polymarket.com/markets?_q=${encodeURIComponent(p.question)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px dashed rgba(148,163,184,0.35)">${p.question}</a></td>
           <td>${p.strategy === 'spread_capture' ? 'Quick Flip' : 'Safe Bond'}</td>
           <td class="num">${fmtCents(p.entry_price)}</td>
           <td class="num pos">${fmtCents(p.target_price)}</td>
@@ -668,6 +669,15 @@
         }
       }
     }
+
+    let autoRefresh = true;
+    function toggleAutoRefresh() {
+      autoRefresh = !autoRefresh;
+      const b = document.getElementById('autoBtn');
+      b.textContent = autoRefresh ? 'Auto: ON' : 'Auto: OFF';
+      b.style.color = autoRefresh ? '#93c5fd' : 'var(--muted)';
+    }
+    setInterval(() => { if (autoRefresh) loadData(false); }, 60000);
 
     loadData();
   </script>
