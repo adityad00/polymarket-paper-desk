@@ -1,0 +1,2 @@
+"timestamp_utc","action","strategy","market_id","question","price","size_usd","shares","fee_usd","pnl_usd","reason"
+"2026-12-20T15:54:46Z","PAPER_OPEN","spread_capture","3215013","Will the Fed increase interest rates by 25 bps after the January 2027 meeting?","0.84","2","2.381","0","0","bid=0.84 ask=0.85 target=0.86 stop=0.672"

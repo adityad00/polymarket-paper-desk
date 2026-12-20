@@ -1,9 +1,22 @@
 {
-  "cash_usd": 30,
+  "cash_usd": 28.0,
   "realized_pnl": 0,
   "daily_pnl": 0,
   "daily_date": "2026-12-20",
-  "open_positions": [],
+  "open_positions": [
+    {
+      "market_id": "3215013",
+      "token_id": "58421987972100586826330616250690474504359298033602990223828098109695719571344",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "strategy": "spread_capture",
+      "entry_price": 0.84,
+      "target_price": 0.86,
+      "stop_price": 0.672,
+      "cost_usd": 2.0,
+      "shares": 2.381,
+      "opened_utc": "2026-12-20T15:54:44Z"
+    }
+  ],
   "closed_count": 0,
   "wins": 0,
   "losses": 0

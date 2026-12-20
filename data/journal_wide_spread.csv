@@ -1,0 +1,2 @@
+"timestamp_utc","action","strategy","market_id","question","price","size_usd","shares","fee_usd","pnl_usd","reason"
+"2026-12-20T15:54:51Z","PAPER_OPEN","spread_capture","7737433","Will Runway default before 2028?","0.1","2.5","25","0","0","bid=0.09 ask=0.11 target=0.12 stop=0.075"

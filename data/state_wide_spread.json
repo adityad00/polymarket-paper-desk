@@ -1,9 +1,22 @@
 {
-  "cash_usd": 30,
+  "cash_usd": 27.5,
   "realized_pnl": 0,
   "daily_pnl": 0,
   "daily_date": "2026-12-20",
-  "open_positions": [],
+  "open_positions": [
+    {
+      "market_id": "7737433",
+      "token_id": "887306321856440220080413773843091739567261897913238634082057950154199138304",
+      "question": "Will Runway default before 2028?",
+      "strategy": "spread_capture",
+      "entry_price": 0.1,
+      "target_price": 0.12,
+      "stop_price": 0.075,
+      "cost_usd": 2.5,
+      "shares": 25.0,
+      "opened_utc": "2026-12-20T15:54:48Z"
+    }
+  ],
   "closed_count": 0,
   "wins": 0,
   "losses": 0
