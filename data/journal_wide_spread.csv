@@ -1,2 +1,4 @@
 "timestamp_utc","action","strategy","market_id","question","price","size_usd","shares","fee_usd","pnl_usd","reason"
 "2026-12-20T15:54:51Z","PAPER_OPEN","spread_capture","7737433","Will Runway default before 2028?","0.1","2.5","25","0","0","bid=0.09 ask=0.11 target=0.12 stop=0.075"
+"2026-12-21T12:12:06Z","PAPER_OPEN","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.16","2.5","15.625","0","0","bid=0.15 ask=0.18 target=0.18 stop=0.12"
+"2026-12-21T12:12:09Z","PAPER_OPEN","spread_capture","7737437","Will Cohere default before 2028?","0.11","2.5","22.7273","0","0","bid=0.1 ask=0.13 target=0.13 stop=0.0825"

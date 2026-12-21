@@ -1,9 +1,22 @@
 {
-  "cash_usd": 25.4525,
+  "cash_usd": 22.4525,
   "realized_pnl": -4.5475,
   "daily_pnl": 0.0,
   "daily_date": "2026-12-21",
-  "open_positions": [],
+  "open_positions": [
+    {
+      "market_id": "7559111",
+      "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
+      "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
+      "strategy": "spread_capture",
+      "entry_price": 0.16,
+      "target_price": 0.18,
+      "stop_price": 0.136,
+      "cost_usd": 3.0,
+      "shares": 18.75,
+      "opened_utc": "2026-12-21T12:12:00Z"
+    }
+  ],
   "closed_count": 4,
   "wins": 2,
   "losses": 2
