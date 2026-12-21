@@ -1,7 +1,7 @@
 {
-  "cash_usd": 25.6364,
-  "realized_pnl": 1.6364,
-  "daily_pnl": 0.0,
+  "cash_usd": 27.1289,
+  "realized_pnl": 1.1289,
+  "daily_pnl": -0.5075,
   "daily_date": "2026-12-21",
   "open_positions": [
     {
@@ -27,21 +27,9 @@
       "cost_usd": 2.0,
       "shares": 10.5263,
       "opened_utc": "2026-12-20T23:46:08Z"
-    },
-    {
-      "market_id": "7737435",
-      "token_id": "497992697721398308539813400773833890701665563151683240380230667595291820032",
-      "question": "Will Recursion default before 2028?",
-      "strategy": "spread_capture",
-      "entry_price": 0.16,
-      "target_price": 0.18,
-      "stop_price": 0.128,
-      "cost_usd": 2.0,
-      "shares": 12.5,
-      "opened_utc": "2026-12-20T23:46:08Z"
     }
   ],
-  "closed_count": 1,
+  "closed_count": 2,
   "wins": 1,
-  "losses": 0
+  "losses": 1
 }
