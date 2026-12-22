@@ -7,3 +7,4 @@
 "2026-12-21T21:14:42Z","PAPER_CLOSE","spread_capture","7737435","Will Recursion default before 2028?","0.12","1.49","12.5","0.0075","-0.51","STOP_LOSS"
 "2026-12-22T02:48:53Z","PAPER_OPEN","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.67","2","2.9851","0","0","bid=0.67 ask=0.68 target=0.69 stop=0.536"
 "2026-12-22T09:53:52Z","PAPER_CLOSE","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.69","2.06","2.9851","0","0.06","TARGET_HIT"
+"2026-12-22T17:25:19Z","PAPER_OPEN","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.69","2","2.8986","0","0","bid=0.69 ask=0.7 target=0.71 stop=0.552"

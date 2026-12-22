@@ -1,7 +1,7 @@
 {
-  "cash_usd": 22.8125,
-  "realized_pnl": 0.3125,
-  "daily_pnl": 0.3125,
+  "cash_usd": 24.563,
+  "realized_pnl": -0.437,
+  "daily_pnl": -0.437,
   "daily_date": "2026-12-22",
   "open_positions": [
     {
@@ -27,21 +27,9 @@
       "cost_usd": 2.5,
       "shares": 22.7273,
       "opened_utc": "2026-12-21T12:12:05Z"
-    },
-    {
-      "market_id": "2431413",
-      "token_id": "43595531958558267934455886300539818619407063141211246186008687659488782680099",
-      "question": "Will Anthropic have the best AI model at the end of December 2026?",
-      "strategy": "spread_capture",
-      "entry_price": 0.27,
-      "target_price": 0.29,
-      "stop_price": 0.2025,
-      "cost_usd": 2.5,
-      "shares": 9.2593,
-      "opened_utc": "2026-12-22T02:48:56Z"
     }
   ],
-  "closed_count": 1,
+  "closed_count": 2,
   "wins": 1,
-  "losses": 0
+  "losses": 1
 }
