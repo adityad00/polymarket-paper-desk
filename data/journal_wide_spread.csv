@@ -7,3 +7,4 @@
 "2026-12-22T17:25:28Z","PAPER_CLOSE","spread_capture","2431413","Will Anthropic have the best AI model at the end of December 2026?","0.19","1.75","9.2593","0.0088","-0.75","STOP_LOSS"
 "2026-12-22T22:18:25Z","PAPER_OPEN","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.69","2.5","3.6232","0","0","bid=0.68 ask=0.7 target=0.71 stop=0.5175"
 "2026-12-23T02:45:15Z","PAPER_CLOSE","spread_capture","7737437","Will Cohere default before 2028?","0.08","1.81","22.7273","0.0091","-0.69","STOP_LOSS"
+"2026-12-23T17:03:23Z","PAPER_CLOSE","spread_capture","7737433","Will Runway default before 2028?","0.11","2.74","25","0.0138","0.24","TIME_STOP_72H"

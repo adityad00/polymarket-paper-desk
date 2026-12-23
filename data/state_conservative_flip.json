@@ -1,21 +1,9 @@
 {
-  "cash_usd": 25.1886,
-  "realized_pnl": 1.1886,
-  "daily_pnl": 0.0,
+  "cash_usd": 25.2363,
+  "realized_pnl": 1.2363,
+  "daily_pnl": 0.0477,
   "daily_date": "2026-12-23",
   "open_positions": [
-    {
-      "market_id": "3215013",
-      "token_id": "58421987972100586826330616250690474504359298033602990223828098109695719571344",
-      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "strategy": "spread_capture",
-      "entry_price": 0.84,
-      "target_price": 0.86,
-      "stop_price": 0.672,
-      "cost_usd": 2.0,
-      "shares": 2.381,
-      "opened_utc": "2026-12-20T15:54:44Z"
-    },
     {
       "market_id": "5194535",
       "token_id": "44352115005738646980328681684066440799004738464409043285082355964428203663535",
@@ -39,9 +27,21 @@
       "cost_usd": 2.0,
       "shares": 2.8986,
       "opened_utc": "2026-12-22T17:25:18Z"
+    },
+    {
+      "market_id": "7277654",
+      "token_id": "83245667978110413991728961617638694609533036765731888385929889826282318714461",
+      "question": "Will the average Ornn B300 rental price in January 2027 be above $11.00?",
+      "strategy": "spread_capture",
+      "entry_price": 0.29,
+      "target_price": 0.31,
+      "stop_price": 0.232,
+      "cost_usd": 2.0,
+      "shares": 6.8966,
+      "opened_utc": "2026-12-23T17:03:10Z"
     }
   ],
-  "closed_count": 3,
-  "wins": 2,
+  "closed_count": 4,
+  "wins": 3,
   "losses": 1
 }
