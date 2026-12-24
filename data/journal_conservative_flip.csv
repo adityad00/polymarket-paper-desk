@@ -16,3 +16,7 @@
 "2026-12-24T02:52:06Z","PAPER_OPEN","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.71","2","2.8169","0","0","bid=0.71 ask=0.72 target=0.73 stop=0.568"
 "2026-12-24T09:54:12Z","PAPER_OPEN","spread_capture","7729422","Will Bitcoin reach $50,000 in December?","0.62","2","3.2258","0","0","bid=0.62 ask=0.63 target=0.64 stop=0.496"
 "2026-12-24T09:54:12Z","PAPER_OPEN","spread_capture","7977441","Big Bash League: Melbourne Renegades vs Hobart Hurricanes","0.78","2","2.5641","0","0","bid=0.78 ask=0.79 target=0.8 stop=0.624"
+"2026-12-24T17:03:59Z","PAPER_CLOSE","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.73","2.06","2.8169","0","0.06","TARGET_HIT"
+"2026-12-24T17:03:59Z","PAPER_CLOSE","spread_capture","7729422","Will Bitcoin reach $50,000 in December?","0.64","2.06","3.2258","0","0.06","TARGET_HIT"
+"2026-12-24T17:03:59Z","PAPER_CLOSE","spread_capture","7977441","Big Bash League: Melbourne Renegades vs Hobart Hurricanes","1","2.56","2.5641","0","0.56","MARKET_RESOLVED"
+"2026-12-24T17:04:04Z","PAPER_OPEN","spread_capture","7561663","Will Bitcoin reach $55,000 in December?","0.2","2","10","0","0","bid=0.2 ask=0.21 target=0.22 stop=0.16"

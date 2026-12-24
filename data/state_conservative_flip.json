@@ -1,47 +1,23 @@
 {
-  "cash_usd": 24.5484,
-  "realized_pnl": 0.5484,
-  "daily_pnl": -0.6879,
+  "cash_usd": 29.2333,
+  "realized_pnl": 1.2333,
+  "daily_pnl": -0.003,
   "daily_date": "2026-12-24",
   "open_positions": [
     {
-      "market_id": "7547086",
-      "token_id": "778850642613670749811392627140203573099833331751499501491304721096778973184",
-      "question": "Boxing: Jake Paul vs. Cédric Doumbé",
+      "market_id": "7561663",
+      "token_id": "854096930420141218589331824312116127302630407808499275553804823306319167488",
+      "question": "Will Bitcoin reach $55,000 in December?",
       "strategy": "spread_capture",
-      "entry_price": 0.71,
-      "target_price": 0.73,
-      "stop_price": 0.568,
+      "entry_price": 0.2,
+      "target_price": 0.22,
+      "stop_price": 0.16,
       "cost_usd": 2.0,
-      "shares": 2.8169,
-      "opened_utc": "2026-12-24T02:52:06Z"
-    },
-    {
-      "market_id": "7729422",
-      "token_id": "803623866626623428751478526764889387395345182650760971312127210446129201152",
-      "question": "Will Bitcoin reach $50,000 in December?",
-      "strategy": "spread_capture",
-      "entry_price": 0.62,
-      "target_price": 0.64,
-      "stop_price": 0.496,
-      "cost_usd": 2.0,
-      "shares": 3.2258,
-      "opened_utc": "2026-12-24T09:54:08Z"
-    },
-    {
-      "market_id": "7977441",
-      "token_id": "891031530927364686917973043479248296641470012750922391334384107481043304448",
-      "question": "Big Bash League: Melbourne Renegades vs Hobart Hurricanes",
-      "strategy": "spread_capture",
-      "entry_price": 0.78,
-      "target_price": 0.8,
-      "stop_price": 0.624,
-      "cost_usd": 2.0,
-      "shares": 2.5641,
-      "opened_utc": "2026-12-24T09:54:08Z"
+      "shares": 10.0,
+      "opened_utc": "2026-12-24T17:03:59Z"
     }
   ],
-  "closed_count": 7,
-  "wins": 4,
+  "closed_count": 10,
+  "wins": 7,
   "losses": 3
 }
