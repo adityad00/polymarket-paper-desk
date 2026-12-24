@@ -1,5 +1,5 @@
 {
-  "cash_usd": 28.5484,
+  "cash_usd": 24.5484,
   "realized_pnl": 0.5484,
   "daily_pnl": -0.6879,
   "daily_date": "2026-12-24",
@@ -15,6 +15,30 @@
       "cost_usd": 2.0,
       "shares": 2.8169,
       "opened_utc": "2026-12-24T02:52:06Z"
+    },
+    {
+      "market_id": "7729422",
+      "token_id": "803623866626623428751478526764889387395345182650760971312127210446129201152",
+      "question": "Will Bitcoin reach $50,000 in December?",
+      "strategy": "spread_capture",
+      "entry_price": 0.62,
+      "target_price": 0.64,
+      "stop_price": 0.496,
+      "cost_usd": 2.0,
+      "shares": 3.2258,
+      "opened_utc": "2026-12-24T09:54:08Z"
+    },
+    {
+      "market_id": "7977441",
+      "token_id": "891031530927364686917973043479248296641470012750922391334384107481043304448",
+      "question": "Big Bash League: Melbourne Renegades vs Hobart Hurricanes",
+      "strategy": "spread_capture",
+      "entry_price": 0.78,
+      "target_price": 0.8,
+      "stop_price": 0.624,
+      "cost_usd": 2.0,
+      "shares": 2.5641,
+      "opened_utc": "2026-12-24T09:54:08Z"
     }
   ],
   "closed_count": 7,

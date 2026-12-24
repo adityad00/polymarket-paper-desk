@@ -1,5 +1,5 @@
 {
-  "cash_usd": 21.9281,
+  "cash_usd": 18.9281,
   "realized_pnl": -5.0719,
   "daily_pnl": 0.0,
   "daily_date": "2026-12-24",
@@ -15,6 +15,18 @@
       "cost_usd": 3.0,
       "shares": 4.2857,
       "opened_utc": "2026-12-22T09:54:01Z"
+    },
+    {
+      "market_id": "7669611",
+      "token_id": "604831943496058937549144319037867971129577634553061928923107680187838365696",
+      "question": "Israel x Iran ceasefire continues through March 31, 2027?",
+      "strategy": "spread_capture",
+      "entry_price": 0.65,
+      "target_price": 0.67,
+      "stop_price": 0.5525,
+      "cost_usd": 3.0,
+      "shares": 4.6154,
+      "opened_utc": "2026-12-24T09:54:12Z"
     }
   ],
   "closed_count": 6,
