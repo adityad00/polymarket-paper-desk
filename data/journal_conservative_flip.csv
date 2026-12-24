@@ -20,3 +20,7 @@
 "2026-12-24T17:03:59Z","PAPER_CLOSE","spread_capture","7729422","Will Bitcoin reach $50,000 in December?","0.64","2.06","3.2258","0","0.06","TARGET_HIT"
 "2026-12-24T17:03:59Z","PAPER_CLOSE","spread_capture","7977441","Big Bash League: Melbourne Renegades vs Hobart Hurricanes","1","2.56","2.5641","0","0.56","MARKET_RESOLVED"
 "2026-12-24T17:04:04Z","PAPER_OPEN","spread_capture","7561663","Will Bitcoin reach $55,000 in December?","0.2","2","10","0","0","bid=0.2 ask=0.21 target=0.22 stop=0.16"
+"2026-12-24T22:07:35Z","PAPER_CLOSE","spread_capture","7561663","Will Bitcoin reach $55,000 in December?","0.11","1.09","10","0.0055","-0.91","STOP_LOSS"
+"2026-12-24T22:07:36Z","PAPER_OPEN","spread_capture","7729422","Will Bitcoin reach $50,000 in December?","0.689","2","2.9028","0","0","bid=0.689 ask=0.701 target=0.709 stop=0.5512"
+"2026-12-24T22:07:38Z","PAPER_OPEN","spread_capture","7488575","US x Iran effective ceasefire continues through December 31, 2026?","0.83","2","2.4096","0","0","bid=0.83 ask=0.84 target=0.85 stop=0.664"
+"2026-12-24T22:07:39Z","PAPER_OPEN","spread_capture","7957367","Will Bitcoin reach $50,000 December 21-27?","0.54","2","3.7037","0","0","bid=0.54 ask=0.55 target=0.56 stop=0.432"
