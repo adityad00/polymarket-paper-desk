@@ -10,3 +10,7 @@
 "2026-12-22T17:25:19Z","PAPER_OPEN","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.69","2","2.8986","0","0","bid=0.69 ask=0.7 target=0.71 stop=0.552"
 "2026-12-23T17:03:09Z","PAPER_CLOSE","spread_capture","3215013","Will the Fed increase interest rates by 25 bps after the January 2027 meeting?","0.86","2.05","2.381","0","0.05","TARGET_HIT"
 "2026-12-23T17:03:16Z","PAPER_OPEN","spread_capture","7277654","Will the average Ornn B300 rental price in January 2027 be above $11.00?","0.29","2","6.8966","0","0","bid=0.29 ask=0.3 target=0.31 stop=0.232"
+"2026-12-24T02:52:05Z","PAPER_CLOSE","spread_capture","5194535","Will the Iranian regime fall before 2028?","0.16","1.68","10.5263","0.0084","-0.32","TIME_STOP_72H"
+"2026-12-24T02:52:05Z","PAPER_CLOSE","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.71","2.06","2.8986","0","0.06","TARGET_HIT"
+"2026-12-24T02:52:06Z","PAPER_CLOSE","spread_capture","7277654","Will the average Ornn B300 rental price in January 2027 be above $11.00?","0.23","1.58","6.8966","0.0079","-0.42","STOP_LOSS"
+"2026-12-24T02:52:06Z","PAPER_OPEN","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.71","2","2.8169","0","0","bid=0.71 ask=0.72 target=0.73 stop=0.568"

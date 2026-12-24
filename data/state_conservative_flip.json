@@ -1,47 +1,23 @@
 {
-  "cash_usd": 25.2363,
-  "realized_pnl": 1.2363,
-  "daily_pnl": 0.0477,
-  "daily_date": "2026-12-23",
+  "cash_usd": 28.5484,
+  "realized_pnl": 0.5484,
+  "daily_pnl": -0.6879,
+  "daily_date": "2026-12-24",
   "open_positions": [
-    {
-      "market_id": "5194535",
-      "token_id": "44352115005738646980328681684066440799004738464409043285082355964428203663535",
-      "question": "Will the Iranian regime fall before 2028?",
-      "strategy": "spread_capture",
-      "entry_price": 0.19,
-      "target_price": 0.21,
-      "stop_price": 0.152,
-      "cost_usd": 2.0,
-      "shares": 10.5263,
-      "opened_utc": "2026-12-20T23:46:08Z"
-    },
     {
       "market_id": "7547086",
       "token_id": "778850642613670749811392627140203573099833331751499501491304721096778973184",
       "question": "Boxing: Jake Paul vs. Cédric Doumbé",
       "strategy": "spread_capture",
-      "entry_price": 0.69,
-      "target_price": 0.71,
-      "stop_price": 0.552,
+      "entry_price": 0.71,
+      "target_price": 0.73,
+      "stop_price": 0.568,
       "cost_usd": 2.0,
-      "shares": 2.8986,
-      "opened_utc": "2026-12-22T17:25:18Z"
-    },
-    {
-      "market_id": "7277654",
-      "token_id": "83245667978110413991728961617638694609533036765731888385929889826282318714461",
-      "question": "Will the average Ornn B300 rental price in January 2027 be above $11.00?",
-      "strategy": "spread_capture",
-      "entry_price": 0.29,
-      "target_price": 0.31,
-      "stop_price": 0.232,
-      "cost_usd": 2.0,
-      "shares": 6.8966,
-      "opened_utc": "2026-12-23T17:03:10Z"
+      "shares": 2.8169,
+      "opened_utc": "2026-12-24T02:52:06Z"
     }
   ],
-  "closed_count": 4,
-  "wins": 3,
-  "losses": 1
+  "closed_count": 7,
+  "wins": 4,
+  "losses": 3
 }
