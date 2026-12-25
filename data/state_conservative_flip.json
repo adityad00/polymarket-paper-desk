@@ -1,7 +1,7 @@
 {
-  "cash_usd": 27.5124,
-  "realized_pnl": -0.4876,
-  "daily_pnl": -0.8154,
+  "cash_usd": 25.6177,
+  "realized_pnl": -0.3823,
+  "daily_pnl": -0.7101,
   "daily_date": "2026-12-25",
   "open_positions": [
     {
@@ -9,15 +9,27 @@
       "token_id": "737583034819795368543489121178004355549601909650196868042047269087731515392",
       "question": "Will Bitcoin reach $52,500 in December?",
       "strategy": "spread_capture",
-      "entry_price": 0.38,
-      "target_price": 0.4,
-      "stop_price": 0.304,
+      "entry_price": 0.48,
+      "target_price": 0.5,
+      "stop_price": 0.384,
       "cost_usd": 2.0,
-      "shares": 5.2632,
-      "opened_utc": "2026-12-25T17:08:47Z"
+      "shares": 4.1667,
+      "opened_utc": "2026-12-25T22:03:50Z"
+    },
+    {
+      "market_id": "7278029",
+      "token_id": "111197254427333986312717784725927751737814600551005845829870092576010288512335",
+      "question": "Will the average Ornn H100 rental price in March 2027 be above $2.40?",
+      "strategy": "spread_capture",
+      "entry_price": 0.68,
+      "target_price": 0.7,
+      "stop_price": 0.544,
+      "cost_usd": 2.0,
+      "shares": 2.9412,
+      "opened_utc": "2026-12-25T22:03:50Z"
     }
   ],
-  "closed_count": 17,
-  "wins": 11,
+  "closed_count": 18,
+  "wins": 12,
   "losses": 6
 }
