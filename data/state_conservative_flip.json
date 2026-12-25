@@ -1,35 +1,35 @@
 {
-  "cash_usd": 26.46,
-  "realized_pnl": 0.46,
-  "daily_pnl": 0.1322,
+  "cash_usd": 26.6082,
+  "realized_pnl": 0.6082,
+  "daily_pnl": 0.2804,
   "daily_date": "2026-12-25",
   "open_positions": [
-    {
-      "market_id": "7488575",
-      "token_id": "41627069532765024932397929593787104643607643990909943637518160293545488558553",
-      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
-      "strategy": "spread_capture",
-      "entry_price": 0.83,
-      "target_price": 0.85,
-      "stop_price": 0.664,
-      "cost_usd": 2.0,
-      "shares": 2.4096,
-      "opened_utc": "2026-12-24T22:07:35Z"
-    },
     {
       "market_id": "7580708",
       "token_id": "737583034819795368543489121178004355549601909650196868042047269087731515392",
       "question": "Will Bitcoin reach $52,500 in December?",
       "strategy": "spread_capture",
-      "entry_price": 0.4,
-      "target_price": 0.42,
-      "stop_price": 0.32,
+      "entry_price": 0.51,
+      "target_price": 0.53,
+      "stop_price": 0.408,
       "cost_usd": 2.0,
-      "shares": 5.0,
-      "opened_utc": "2026-12-25T02:42:51Z"
+      "shares": 3.9216,
+      "opened_utc": "2026-12-25T09:56:52Z"
+    },
+    {
+      "market_id": "7561663",
+      "token_id": "854096930420141218589331824312116127302630407808499275553804823306319167488",
+      "question": "Will Bitcoin reach $55,000 in December?",
+      "strategy": "spread_capture",
+      "entry_price": 0.21,
+      "target_price": 0.23,
+      "stop_price": 0.168,
+      "cost_usd": 2.0,
+      "shares": 9.5238,
+      "opened_utc": "2026-12-25T09:56:52Z"
     }
   ],
-  "closed_count": 13,
-  "wins": 9,
+  "closed_count": 15,
+  "wins": 11,
   "losses": 4
 }

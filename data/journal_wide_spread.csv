@@ -11,3 +11,5 @@
 "2026-12-24T02:52:14Z","PAPER_CLOSE","spread_capture","7547086","Boxing: Jake Paul vs. Cédric Doumbé","0.71","2.57","3.6232","0","0.07","TARGET_HIT"
 "2026-12-24T09:54:26Z","PAPER_OPEN","spread_capture","7669611","Israel x Iran ceasefire continues through March 31, 2027?","0.65","2.5","3.8462","0","0","bid=0.64 ask=0.66 target=0.67 stop=0.4875"
 "2026-12-25T02:43:04Z","PAPER_OPEN","spread_capture","7957367","Will Bitcoin reach $50,000 December 21-27?","0.82","2.5","3.0488","0","0","bid=0.81 ask=0.83 target=0.84 stop=0.615"
+"2026-12-25T09:57:12Z","PAPER_CLOSE","spread_capture","7957367","Will Bitcoin reach $50,000 December 21-27?","1","3.05","3.0488","0","0.55","MARKET_RESOLVED"
+"2026-12-25T09:57:16Z","PAPER_OPEN","spread_capture","7488575","US x Iran effective ceasefire continues through December 31, 2026?","0.88","2.5","2.8409","0","0","bid=0.87 ask=0.89 target=0.9 stop=0.66"
