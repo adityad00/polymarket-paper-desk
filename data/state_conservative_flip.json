@@ -1,7 +1,7 @@
 {
-  "cash_usd": 26.6082,
-  "realized_pnl": 0.6082,
-  "daily_pnl": 0.2804,
+  "cash_usd": 27.5124,
+  "realized_pnl": -0.4876,
+  "daily_pnl": -0.8154,
   "daily_date": "2026-12-25",
   "open_positions": [
     {
@@ -9,27 +9,15 @@
       "token_id": "737583034819795368543489121178004355549601909650196868042047269087731515392",
       "question": "Will Bitcoin reach $52,500 in December?",
       "strategy": "spread_capture",
-      "entry_price": 0.51,
-      "target_price": 0.53,
-      "stop_price": 0.408,
+      "entry_price": 0.38,
+      "target_price": 0.4,
+      "stop_price": 0.304,
       "cost_usd": 2.0,
-      "shares": 3.9216,
-      "opened_utc": "2026-12-25T09:56:52Z"
-    },
-    {
-      "market_id": "7561663",
-      "token_id": "854096930420141218589331824312116127302630407808499275553804823306319167488",
-      "question": "Will Bitcoin reach $55,000 in December?",
-      "strategy": "spread_capture",
-      "entry_price": 0.21,
-      "target_price": 0.23,
-      "stop_price": 0.168,
-      "cost_usd": 2.0,
-      "shares": 9.5238,
-      "opened_utc": "2026-12-25T09:56:52Z"
+      "shares": 5.2632,
+      "opened_utc": "2026-12-25T17:08:47Z"
     }
   ],
-  "closed_count": 15,
+  "closed_count": 17,
   "wins": 11,
-  "losses": 4
+  "losses": 6
 }
