@@ -1,8 +1,8 @@
 {
-  "cash_usd": 26.6809,
+  "cash_usd": 24.1809,
   "realized_pnl": -0.8191,
-  "daily_pnl": 0.0725,
-  "daily_date": "2026-12-24",
+  "daily_pnl": 0.0,
+  "daily_date": "2026-12-25",
   "open_positions": [
     {
       "market_id": "7669611",
@@ -15,6 +15,18 @@
       "cost_usd": 2.5,
       "shares": 3.8462,
       "opened_utc": "2026-12-24T09:54:21Z"
+    },
+    {
+      "market_id": "7957367",
+      "token_id": "845418790992103690630666832314754979278220030597827708342192482872268423168",
+      "question": "Will Bitcoin reach $50,000 December 21-27?",
+      "strategy": "spread_capture",
+      "entry_price": 0.82,
+      "target_price": 0.84,
+      "stop_price": 0.615,
+      "cost_usd": 2.5,
+      "shares": 3.0488,
+      "opened_utc": "2026-12-25T02:43:01Z"
     }
   ],
   "closed_count": 5,

@@ -1,21 +1,9 @@
 {
-  "cash_usd": 24.3278,
-  "realized_pnl": 0.3278,
-  "daily_pnl": -0.9085,
-  "daily_date": "2026-12-24",
+  "cash_usd": 26.46,
+  "realized_pnl": 0.46,
+  "daily_pnl": 0.1322,
+  "daily_date": "2026-12-25",
   "open_positions": [
-    {
-      "market_id": "7729422",
-      "token_id": "803623866626623428751478526764889387395345182650760971312127210446129201152",
-      "question": "Will Bitcoin reach $50,000 in December?",
-      "strategy": "spread_capture",
-      "entry_price": 0.689,
-      "target_price": 0.709,
-      "stop_price": 0.5512,
-      "cost_usd": 2.0,
-      "shares": 2.9028,
-      "opened_utc": "2026-12-24T22:07:35Z"
-    },
     {
       "market_id": "7488575",
       "token_id": "41627069532765024932397929593787104643607643990909943637518160293545488558553",
@@ -29,19 +17,19 @@
       "opened_utc": "2026-12-24T22:07:35Z"
     },
     {
-      "market_id": "7957367",
-      "token_id": "845418790992103690630666832314754979278220030597827708342192482872268423168",
-      "question": "Will Bitcoin reach $50,000 December 21-27?",
+      "market_id": "7580708",
+      "token_id": "737583034819795368543489121178004355549601909650196868042047269087731515392",
+      "question": "Will Bitcoin reach $52,500 in December?",
       "strategy": "spread_capture",
-      "entry_price": 0.54,
-      "target_price": 0.56,
-      "stop_price": 0.432,
+      "entry_price": 0.4,
+      "target_price": 0.42,
+      "stop_price": 0.32,
       "cost_usd": 2.0,
-      "shares": 3.7037,
-      "opened_utc": "2026-12-24T22:07:35Z"
+      "shares": 5.0,
+      "opened_utc": "2026-12-25T02:42:51Z"
     }
   ],
-  "closed_count": 11,
-  "wins": 7,
+  "closed_count": 13,
+  "wins": 9,
   "losses": 4
 }
