@@ -1,2 +1,4 @@
 "timestamp_utc","action","strategy","market_id","question","price","size_usd","shares","fee_usd","pnl_usd","reason"
 "2026-12-22T09:53:49Z","PAPER_OPEN","high_prob_bond","3399468","Israel x Iran ceasefire continues through December 31?","0.93","3","3.2258","0","0","bid=0.92 ask=0.93 target=0.995 stop=0.837"
+"2026-12-26T09:28:33Z","PAPER_OPEN","high_prob_bond","7687065","Israel x Iran ceasefire continues through December 28?","0.97","3","3.0928","0","0","bid=0.968 ask=0.97 target=0.995 stop=0.873"
+"2026-12-26T09:28:37Z","PAPER_OPEN","high_prob_bond","7488575","US x Iran effective ceasefire continues through December 31, 2026?","0.92","3","3.2609","0","0","bid=0.91 ask=0.92 target=0.995 stop=0.828"
