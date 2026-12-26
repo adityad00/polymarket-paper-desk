@@ -1,5 +1,5 @@
 {
-  "cash_usd": 19.0138,
+  "cash_usd": 16.0138,
   "realized_pnl": -4.9862,
   "daily_pnl": 0.0,
   "daily_date": "2026-12-26",
@@ -27,6 +27,18 @@
       "cost_usd": 3.0,
       "shares": 3.0928,
       "opened_utc": "2026-12-26T09:28:42Z"
+    },
+    {
+      "market_id": "7788306",
+      "token_id": "513670004264534521037849983185288770696741959904769504292191275076378689536",
+      "question": "Bengals vs. Colts",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.96,
+      "target_price": 0.995,
+      "stop_price": 0.864,
+      "cost_usd": 3.0,
+      "shares": 3.125,
+      "opened_utc": "2026-12-26T23:28:27Z"
     }
   ],
   "closed_count": 7,
