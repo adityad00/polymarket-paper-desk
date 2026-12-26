@@ -42,3 +42,4 @@
 "2026-12-26T09:28:42Z","PAPER_OPEN","spread_capture","7580708","Will Bitcoin reach $52,500 in December?","0.33","2","6.0606","0","0","bid=0.33 ask=0.34 target=0.35 stop=0.264"
 "2026-12-26T15:50:44Z","PAPER_CLOSE","spread_capture","7580708","Will Bitcoin reach $52,500 in December?","0.35","2.12","6.0606","0","0.12","TARGET_HIT"
 "2026-12-26T15:50:49Z","PAPER_OPEN","spread_capture","7580708","Will Bitcoin reach $52,500 in December?","0.35","2","5.7143","0","0","bid=0.35 ask=0.36 target=0.37 stop=0.28"
+"2026-12-26T18:20:46Z","PAPER_CLOSE","spread_capture","7580708","Will Bitcoin reach $52,500 in December?","0.37","2.11","5.7143","0","0.11","TARGET_HIT"

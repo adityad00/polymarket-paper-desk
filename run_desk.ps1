@@ -111,6 +111,19 @@ if ($canScan) {
     $nowUtc = (Get-Date).ToUniversalTime()
     $openIds = @($state.open_positions | ForEach-Object { $_.market_id })
 
+    $cooldownIds = @{}
+    $jFullPath = Join-Path $RootDir $JournalPath
+    if (Test-Path $jFullPath) {
+        $cutoff = $nowUtc.AddHours(-24)
+        Import-Csv $jFullPath | Where-Object { $_.action -eq "PAPER_CLOSE" -and $_.reason -eq "STOP_LOSS" } | ForEach-Object {
+            try {
+                if (([datetime]$_.timestamp_utc).ToUniversalTime() -gt $cutoff) {
+                    $cooldownIds[[string]$_.market_id] = $true
+                }
+            } catch { }
+        }
+    }
+
     foreach ($m in $markets) {
         if ($state.open_positions.Count -ge [int]$config.max_open_positions) { break }
         if ($state.cash_usd -lt [double]$config.max_position_usd) { break }
@@ -120,6 +133,8 @@ if ($canScan) {
 
         if ($openIds -contains $mktId) {
             $skipReason = "ALREADY_OPEN"
+        } elseif ($cooldownIds.ContainsKey($mktId)) {
+            $skipReason = "STOP_LOSS_COOLDOWN_24H"
         } elseif ($m.umaResolutionStatus -eq "disputed") {
             $skipReason = "RED_FLAG_DISPUTED"
         } elseif ([double]$m.liquidityNum -lt [double]$config.min_liquidity_usd) {
@@ -170,7 +185,8 @@ if ($canScan) {
             -and $book.mid -ge [double]$sc.min_mid -and $book.mid -le [double]$sc.max_mid) {
             $chosenStrategy = "spread_capture"
             $entryPrice = if ($book.spread -ge 0.02) { [math]::Round($book.best_bid + 0.01, 4) } else { [math]::Round($book.best_bid, 4) }
-            $targetPrice = [math]::Round([math]::Max($entryPrice + 0.02, $book.best_ask - 0.01), 4)
+            $minTarget = [math]::Max($entryPrice * 1.10, $entryPrice + 0.04)
+            $targetPrice = [math]::Round([math]::Min(0.98, [math]::Max($minTarget, $book.best_ask - 0.01)), 4)
             $stopPrice = [math]::Round($entryPrice * (1.0 - [double]$sc.stop_loss_pct), 4)
         }
 
