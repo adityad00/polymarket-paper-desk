@@ -1,47 +1,47 @@
-﻿{
-    "cash_usd":  21.0,
-    "realized_pnl":  0,
-    "daily_pnl":  0.0,
-    "daily_date":  "2026-12-26",
-    "open_positions":  [
-                           {
-                               "market_id":  "3399468",
-                               "token_id":  "34732988886981510167874389845708832808627284379840131351229635795767825787404",
-                               "question":  "Israel x Iran ceasefire continues through December 31?",
-                               "strategy":  "high_prob_bond",
-                               "entry_price":  0.93,
-                               "target_price":  0.995,
-                               "stop_price":  0.837,
-                               "cost_usd":  3.0,
-                               "shares":  3.2258,
-                               "opened_utc":  "2026-12-22T09:53:42Z"
-                           },
-                           {
-                               "market_id":  "7687065",
-                               "token_id":  "10692678541556664208626045903196366532721240569792869134483048218329347578282",
-                               "question":  "Israel x Iran ceasefire continues through December 28?",
-                               "strategy":  "high_prob_bond",
-                               "entry_price":  0.97,
-                               "target_price":  0.995,
-                               "stop_price":  0.873,
-                               "cost_usd":  3.0,
-                               "shares":  3.0928,
-                               "opened_utc":  "2026-12-26T09:28:31Z"
-                           },
-                           {
-                               "market_id":  "7488575",
-                               "token_id":  "41627069532765024932397929593787104643607643990909943637518160293545488558553",
-                               "question":  "US x Iran effective ceasefire continues through December 31, 2026?",
-                               "strategy":  "high_prob_bond",
-                               "entry_price":  0.92,
-                               "target_price":  0.995,
-                               "stop_price":  0.828,
-                               "cost_usd":  3.0,
-                               "shares":  3.2609,
-                               "opened_utc":  "2026-12-26T09:28:31Z"
-                           }
-                       ],
-    "closed_count":  0,
-    "wins":  0,
-    "losses":  0
+{
+  "cash_usd": 21.0,
+  "realized_pnl": 0,
+  "daily_pnl": 0.0,
+  "daily_date": "2026-12-26",
+  "open_positions": [
+    {
+      "market_id": "3399468",
+      "token_id": "34732988886981510167874389845708832808627284379840131351229635795767825787404",
+      "question": "Israel x Iran ceasefire continues through December 31?",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.93,
+      "target_price": 0.995,
+      "stop_price": 0.837,
+      "cost_usd": 3.0,
+      "shares": 3.2258,
+      "opened_utc": "2026-12-22T09:53:42Z"
+    },
+    {
+      "market_id": "7687065",
+      "token_id": "10692678541556664208626045903196366532721240569792869134483048218329347578282",
+      "question": "Israel x Iran ceasefire continues through December 28?",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.97,
+      "target_price": 0.995,
+      "stop_price": 0.873,
+      "cost_usd": 3.0,
+      "shares": 3.0928,
+      "opened_utc": "2026-12-26T09:28:31Z"
+    },
+    {
+      "market_id": "7488575",
+      "token_id": "41627069532765024932397929593787104643607643990909943637518160293545488558553",
+      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.92,
+      "target_price": 0.995,
+      "stop_price": 0.828,
+      "cost_usd": 3.0,
+      "shares": 3.2609,
+      "opened_utc": "2026-12-26T09:28:31Z"
+    }
+  ],
+  "closed_count": 0,
+  "wins": 0,
+  "losses": 0
 }
