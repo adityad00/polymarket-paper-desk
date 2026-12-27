@@ -1,5 +1,5 @@
 {
-  "cash_usd": 24.7865,
+  "cash_usd": 22.2865,
   "realized_pnl": -0.2135,
   "daily_pnl": 0.0,
   "daily_date": "2026-12-27",
@@ -27,6 +27,18 @@
       "cost_usd": 2.5,
       "shares": 3.268,
       "opened_utc": "2026-12-26T18:21:49Z"
+    },
+    {
+      "market_id": "7488575",
+      "token_id": "41627069532765024932397929593787104643607643990909943637518160293545488558553",
+      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
+      "strategy": "spread_capture",
+      "entry_price": 0.88,
+      "target_price": 0.968,
+      "stop_price": 0.66,
+      "cost_usd": 2.5,
+      "shares": 2.8409,
+      "opened_utc": "2026-12-27T09:51:46Z"
     }
   ],
   "closed_count": 7,
