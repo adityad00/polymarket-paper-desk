@@ -1,8 +1,8 @@
 {
-  "cash_usd": 16.0138,
-  "realized_pnl": -4.9862,
-  "daily_pnl": 0.0,
-  "daily_date": "2026-12-26",
+  "cash_usd": 16.1388,
+  "realized_pnl": -4.8612,
+  "daily_pnl": 0.125,
+  "daily_date": "2026-12-27",
   "open_positions": [
     {
       "market_id": "7669611",
@@ -29,19 +29,19 @@
       "opened_utc": "2026-12-26T09:28:42Z"
     },
     {
-      "market_id": "7788306",
-      "token_id": "513670004264534521037849983185288770696741959904769504292191275076378689536",
-      "question": "Bengals vs. Colts",
+      "market_id": "3399468",
+      "token_id": "34732988886981510167874389845708832808627284379840131351229635795767825787404",
+      "question": "Israel x Iran ceasefire continues through December 31?",
       "strategy": "high_prob_bond",
-      "entry_price": 0.96,
+      "entry_price": 0.93,
       "target_price": 0.995,
-      "stop_price": 0.864,
+      "stop_price": 0.837,
       "cost_usd": 3.0,
-      "shares": 3.125,
-      "opened_utc": "2026-12-26T23:28:27Z"
+      "shares": 3.2258,
+      "opened_utc": "2026-12-27T02:46:39Z"
     }
   ],
-  "closed_count": 7,
-  "wins": 4,
+  "closed_count": 8,
+  "wins": 5,
   "losses": 3
 }
