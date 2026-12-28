@@ -1,7 +1,7 @@
 {
-  "cash_usd": 23.2213,
-  "realized_pnl": -0.7787,
-  "daily_pnl": 0.0,
+  "cash_usd": 22.3461,
+  "realized_pnl": -1.6539,
+  "daily_pnl": -0.8752,
   "daily_date": "2026-12-28",
   "open_positions": [
     {
@@ -29,19 +29,19 @@
       "opened_utc": "2026-12-26T02:32:12Z"
     },
     {
-      "market_id": "7826626",
-      "token_id": "63604510312773376539671680702682074272317673602597246266768825695140052940643",
-      "question": "Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027?",
+      "market_id": "7155684",
+      "token_id": "73912718948027355439920289849333799511921040497144085271179128755343426383085",
+      "question": "Cuban regime falls by June 30, 2027?",
       "strategy": "spread_capture",
-      "entry_price": 0.23,
-      "target_price": 0.27,
-      "stop_price": 0.184,
+      "entry_price": 0.25,
+      "target_price": 0.29,
+      "stop_price": 0.2,
       "cost_usd": 2.0,
-      "shares": 8.6957,
-      "opened_utc": "2026-12-26T19:56:48Z"
+      "shares": 8.0,
+      "opened_utc": "2026-12-28T19:48:38Z"
     }
   ],
-  "closed_count": 21,
+  "closed_count": 22,
   "wins": 14,
-  "losses": 7
+  "losses": 8
 }

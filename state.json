@@ -1,21 +1,9 @@
 {
-  "cash_usd": 18.9401,
-  "realized_pnl": -5.0599,
-  "daily_pnl": 0.0,
+  "cash_usd": 19.0174,
+  "realized_pnl": -4.9826,
+  "daily_pnl": 0.0773,
   "daily_date": "2026-12-28",
   "open_positions": [
-    {
-      "market_id": "7687065",
-      "token_id": "10692678541556664208626045903196366532721240569792869134483048218329347578282",
-      "question": "Israel x Iran ceasefire continues through December 28?",
-      "strategy": "high_prob_bond",
-      "entry_price": 0.97,
-      "target_price": 0.995,
-      "stop_price": 0.873,
-      "cost_usd": 3.0,
-      "shares": 3.0928,
-      "opened_utc": "2026-12-26T09:28:42Z"
-    },
     {
       "market_id": "3399468",
       "token_id": "34732988886981510167874389845708832808627284379840131351229635795767825787404",
@@ -27,9 +15,21 @@
       "cost_usd": 3.0,
       "shares": 3.2258,
       "opened_utc": "2026-12-27T02:46:39Z"
+    },
+    {
+      "market_id": "7559111",
+      "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
+      "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
+      "strategy": "spread_capture",
+      "entry_price": 0.16,
+      "target_price": 0.2,
+      "stop_price": 0.136,
+      "cost_usd": 3.0,
+      "shares": 18.75,
+      "opened_utc": "2026-12-28T19:48:42Z"
     }
   ],
-  "closed_count": 9,
-  "wins": 5,
+  "closed_count": 10,
+  "wins": 6,
   "losses": 4
 }
