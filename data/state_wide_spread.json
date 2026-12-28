@@ -1,8 +1,8 @@
 {
   "cash_usd": 25.8014,
   "realized_pnl": -1.6986,
-  "daily_pnl": -1.4851,
-  "daily_date": "2026-12-27",
+  "daily_pnl": 0.0,
+  "daily_date": "2026-12-28",
   "open_positions": [
     {
       "market_id": "7488575",
