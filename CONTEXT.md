@@ -75,4 +75,4 @@ Each desk starts with **\$30.00 virtual cash**, max **3 open positions**, and a 
 ## 6. Side-by-Side Workflow (Desktop & Mobile Antigravity)
 - **Always pull before editing or pushing:** GitHub Actions commits updated `state*.json` and `journal*.csv` files automatically every 30 minutes, so run `git pull --rebase` before making/pushing changes.
 - **Testing locally:** Run `powershell -ExecutionPolicy Bypass -File ".\run_all.ps1"` (or `./run_all.ps1` in `pwsh`).
-- **Manual cloud test:** In GitHub → **Actions** → **Polymarket Paper-Trading Desk** → **Run workflow** (automatically passes `-NotifyAlways` so Telegram always pings on manual runs).
+- **Manual cloud test:** In GitHub → **Actions** → **Polymarket Paper-Trading Desk** → **Run workflow** (tick `notify_always` to force a Telegram ping even when there are no new trades; leave unchecked for quiet external cron pings).

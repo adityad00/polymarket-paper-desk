@@ -5,6 +5,12 @@ on:
     # Runs every 30 minutes (~480 mins/month on ubuntu-latest, well within the 2,000 free private-repo minutes)
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      notify_always:
+        description: 'Send Telegram report even if there are no new trades/closes'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -27,7 +33,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+          if ("${{ inputs.notify_always }}" -eq "true") {
             ./run_all.ps1 -NotifyAlways
           } else {
             ./run_all.ps1
