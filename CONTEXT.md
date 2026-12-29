@@ -58,7 +58,9 @@ Each desk starts with **\$30.00 virtual cash**, max **3 open positions**, and a 
 - **No Live In-Play Sports:** `spread_capture` requires `min_hours_to_end >= 12` (or `24`) to avoid coin-flip live match resolutions.
 - **Target vs. Stop Ratio:** `spread_capture` targets at least **`+10%` or `+4¢`** above entry (`Dec 26` fix) after early data showed `+2¢` targets needed an unrealistic `84%+` win rate to beat `-20%` stops.
 - **24h Stop-Loss Cooldown:** After a `STOP_LOSS`, a desk skips re-entering that same `market_id` for 24 hours (`STOP_LOSS_COOLDOWN_24H`).
+- **Correlated-Exposure Filter:** A desk skips any candidate market that shares a parent `event_id` or `>= 2` normalized topic tokens (e.g., `cuba`+`regime`, `iran`+`ceasefire`, `bitcoin`+`reach`) with an already-open position (`CORRELATED_EXPOSURE`).
 - **72h Time-Stop:** `spread_capture` positions open for `>= 72` hours exit at current bid (`TIME_STOP_72H`) to free up capital.
+- **GitHub Actions Cron Throttling:** Although `paper_desk.yml` requests `*/30 * * * *`, GitHub's shared runner scheduler actually runs it every **1.6h–11.1h (avg ~5.6h)**, which can cause stop-loss overshoot on fast-moving markets. To tighten stop-loss execution, trigger `workflow_dispatch` on a 30-min schedule from an external cron service (e.g., cron-job.org) with a fine-grained PAT (`actions: write`).
 - **Telegram on Ubuntu:** Uses `curl -4 --form-string` in `Send-TelegramAlert` to avoid .NET IPv6 SSL errors and UTF-8 BOM issues.
 
 ---

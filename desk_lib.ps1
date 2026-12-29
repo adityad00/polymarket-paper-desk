@@ -114,6 +114,69 @@ function Get-MarketById {
     return Invoke-RestMethod -Uri $uri -TimeoutSec 15
 }
 
+function Get-MarketTopicTokens {
+    param([string]$Question)
+    if ([string]::IsNullOrWhiteSpace($Question)) { return @() }
+    $stop = @(
+        "will","the","be","by","in","on","of","to","at","or","and","for","with","from","as","is","it","an",
+        "any","all","not","no","has","have","after","before","through","during","between","until","end","start",
+        "fall","falls","win","wins","lose","out","into","over","under","above","below",
+        "more","less","than","least","most","new","next","first","last","best","top","average","price",
+        "january","february","march","april","may","june","july","august","september","october","november","december",
+        "jan","feb","mar","apr","jun","jul","aug","sep","sept","oct","nov","dec",
+        "effective","continues","continue","vs","game","map","winner","city","leader","model",
+        "usd","bps","box","office","domestic","opening","weekend","exact","score","draw","spread"
+    )
+    $clean = $Question.ToLowerInvariant()
+    $clean = [regex]::Replace($clean, '\$[0-9,]+(?:\.[0-9]+)?[kmb]?', ' ')
+    $clean = [regex]::Replace($clean, '[^a-z\s]', ' ')
+    $tokens = @{}
+    foreach ($w in ($clean -split '\s+')) {
+        if ($w.Length -le 2 -or ($stop -contains $w)) { continue }
+        switch ($w) {
+            "cuban"     { $w = "cuba" }
+            "iranian"   { $w = "iran" }
+            "russian"   { $w = "russia" }
+            "israeli"   { $w = "israel" }
+            "ukrainian" { $w = "ukraine" }
+            "chinese"   { $w = "china" }
+            default {
+                if ($w.Length -gt 4 -and $w.EndsWith("s") -and -not $w.EndsWith("ss")) {
+                    $w = $w.Substring(0, $w.Length - 1)
+                }
+            }
+        }
+        $tokens[$w] = $true
+    }
+    return @($tokens.Keys)
+}
+
+function Test-CorrelatedPosition {
+    param(
+        [string]$CandidateQuestion,
+        [string]$CandidateEventId,
+        [object[]]$OpenPositions
+    )
+    if (-not $OpenPositions -or $OpenPositions.Count -eq 0) { return $false }
+    $candTokens = @(Get-MarketTopicTokens -Question $CandidateQuestion)
+    foreach ($pos in $OpenPositions) {
+        if ($CandidateEventId -and $pos.event_id -and ([string]$pos.event_id -eq $CandidateEventId)) {
+            return $true
+        }
+        if ($candTokens.Count -ge 2) {
+            $posTokens = @(Get-MarketTopicTokens -Question ([string]$pos.question))
+            $overlap = 0
+            foreach ($t in $candTokens) {
+                if ($posTokens -contains $t) { $overlap++ }
+            }
+            if ($overlap -ge 2) {
+                return $true
+            }
+        }
+    }
+    return $false
+}
+
 function Get-TelegramSummary {
     param(
         [string]$RootDir,

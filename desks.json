@@ -2,7 +2,7 @@
   {
     "id": "safe_bonds",
     "name": "Desk A: Safe Bonds",
-    "desc": "Buys near-certain 93c-98c tickets resolving within 7 days.",
+    "desc": "Buys near-certain 90c-98c tickets resolving within 30 days.",
     "config": "configs/safe_bonds.json",
     "state": "data/state_safe_bonds.json",
     "journal": "data/journal_safe_bonds.csv"
@@ -26,7 +26,7 @@
   {
     "id": "wide_spread",
     "name": "Desk D: Wide Spread Hunter",
-    "desc": "36h+ events, 4c-12c gaps, $2.50 bets, wider 25% safety stop.",
+    "desc": "12h+ events, 2c-12c gaps, $2.50 bets, wider 25% safety stop.",
     "config": "configs/wide_spread.json",
     "state": "data/state_wide_spread.json",
     "journal": "data/journal_wide_spread.csv"

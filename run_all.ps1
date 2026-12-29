@@ -11,7 +11,7 @@ $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 . (Join-Path $RootDir "desk_lib.ps1")
 
 $desks = Get-Content -Path (Join-Path $RootDir "desks.json") -Raw -Encoding UTF8 | ConvertFrom-Json
-$sharedMarkets = Get-ActiveMarkets -Limit 50
+$sharedMarkets = Get-ActiveMarkets -Limit 100
 $allEvents = @()
 $leaderboard = @()
 

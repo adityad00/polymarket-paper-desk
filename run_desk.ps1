@@ -130,11 +130,14 @@ if ($canScan) {
 
         $skipReason = $null
         $mktId = [string]$m.id
+        $mktEventId = if ($m.events -and $m.events.Count -gt 0 -and $m.events[0].id) { [string]$m.events[0].id } else { "" }
 
         if ($openIds -contains $mktId) {
             $skipReason = "ALREADY_OPEN"
         } elseif ($cooldownIds.ContainsKey($mktId)) {
             $skipReason = "STOP_LOSS_COOLDOWN_24H"
+        } elseif (Test-CorrelatedPosition -CandidateQuestion ([string]$m.question) -CandidateEventId $mktEventId -OpenPositions $state.open_positions) {
+            $skipReason = "CORRELATED_EXPOSURE"
         } elseif ($m.umaResolutionStatus -eq "disputed") {
             $skipReason = "RED_FLAG_DISPUTED"
         } elseif ([double]$m.liquidityNum -lt [double]$config.min_liquidity_usd) {
@@ -218,6 +221,7 @@ if ($canScan) {
 
         $posObj = [PSCustomObject]@{
             market_id    = $mktId
+            event_id     = $mktEventId
             token_id     = $yesToken
             question     = $m.question
             strategy     = $chosenStrategy
