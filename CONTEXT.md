@@ -19,7 +19,7 @@
 | `desks.json` | Manifest listing all 4 simulation desks (`safe_bonds`, `conservative_flip`, `active_ai`, `wide_spread`) and their config/state/journal paths. |
 | `run_all.ps1` | Main cloud entrypoint. Fetches top 200 unique Polymarket markets once (`100` by 24h volume + `100` by liquidity), runs all 4 desks, and sends one combined Telegram leaderboard/activity message. |
 | `run_desk.ps1` | Core single-desk engine: settles open positions (`MARKET_RESOLVED`, `TARGET_HIT`, `STOP_LOSS`, `TIME_STOP_72H`), enforces kill switch / daily loss limit / 24h stop-loss cooldown / AI gate, and opens new paper trades. |
-| `desk_lib.ps1` | Shared PowerShell helpers: Polymarket Gamma & CLOB API fetchers, state/CSV persistence, `Invoke-AIRuleCheck` (Gemini 2.5 Flash), `Send-TelegramAlert` (IPv4 `curl --form-string` on Linux), and `Get-TelegramSummary`. |
+| `desk_lib.ps1` | Shared PowerShell helpers: Polymarket Gamma & CLOB API fetchers, state/CSV persistence, `Invoke-AIRuleCheck` (`gemini-3.5-flash-lite`, gated via `use_ai_check` on Desk C only), `Send-TelegramAlert` (IPv4 `curl --form-string` on Linux), and `Get-TelegramSummary`. |
 | `report.ps1` | Prints a local/CLI performance summary for the default desk (`state.json` / `journal.csv`). |
 | `weekly_review.ps1` | Generates a plain-English AI Coach summary across all 4 desks via Gemini and sends it to Telegram. |
 | `config.json` | Config for **Desk C (`Active Flip + AI`)**. |
@@ -68,7 +68,7 @@ Each desk starts with **\$30.00 virtual cash**, max **3 open positions**, and a 
 ## 5. GitHub Secrets Required (Configured in Repo Settings)
 - `TELEGRAM_BOT_TOKEN` — Bot token from `@BotFather`
 - `TELEGRAM_CHAT_ID` — Numeric Telegram chat ID (`725083007`)
-- `GEMINI_API_KEY` — Google AI Studio key for `gemini-2.5-flash` rule-checking and Sunday reviews
+- `GEMINI_API_KEY` — Google AI Studio key for `gemini-3.5-flash-lite` rule-checking and Sunday reviews
 
 ---
 

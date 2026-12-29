@@ -44,13 +44,12 @@ Data:
 $dataBlock
 "@
 
-$uri = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
+$uri = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=$apiKey"
 $payload = @{
     contents = @(@{ parts = @(@{ text = $prompt }) })
     generationConfig = @{
         temperature     = 0.2
         maxOutputTokens = 600
-        thinkingConfig  = @{ thinkingBudget = 0 }
     }
 } | ConvertTo-Json -Depth 6 -Compress
 
