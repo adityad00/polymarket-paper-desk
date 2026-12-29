@@ -1,5 +1,5 @@
 {
-  "cash_usd": 24.0773,
+  "cash_usd": 21.0773,
   "realized_pnl": 0.0773,
   "daily_pnl": 0.0,
   "daily_date": "2026-12-29",
@@ -27,6 +27,19 @@
       "cost_usd": 3.0,
       "shares": 3.2609,
       "opened_utc": "2026-12-26T09:28:31Z"
+    },
+    {
+      "market_id": "8102652",
+      "event_id": "1633543",
+      "token_id": "666039277457323823855197567581320944013865155845107981601584736995773513728",
+      "question": "US x Cuba effective ceasefire continues through December 29, 2026?",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.939,
+      "target_price": 0.995,
+      "stop_price": 0.8451,
+      "cost_usd": 3.0,
+      "shares": 3.1949,
+      "opened_utc": "2026-12-29T08:58:11Z"
     }
   ],
   "closed_count": 1,
