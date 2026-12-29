@@ -50,3 +50,5 @@
 "2026-12-29T02:46:48Z","PAPER_CLOSE","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.16","1.87","11.7647","0.0094","-0.13","TIME_STOP_72H"
 "2026-12-29T02:46:52Z","PAPER_OPEN","spread_capture","7155685","Cuban regime falls by December 31, 2027?","0.32","2","6.25","0","0","bid=0.32 ask=0.33 target=0.36 stop=0.256"
 "2026-12-29T02:46:53Z","PAPER_OPEN","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.16","2","12.5","0","0","bid=0.16 ask=0.17 target=0.2 stop=0.128"
+"2026-12-29T23:52:09Z","PAPER_CLOSE","spread_capture","7155685","Cuban regime falls by December 31, 2027?","0.36","2.25","6.25","0","0.25","TARGET_HIT"
+"2026-12-29T23:52:12Z","PAPER_OPEN","spread_capture","8102655","US x Cuba effective ceasefire continues through January 15, 2027?","0.64","2","3.125","0","0","bid=0.64 ask=0.65 target=0.704 stop=0.512"
