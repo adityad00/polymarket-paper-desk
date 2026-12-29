@@ -303,7 +303,7 @@ SKIP: <short reason>
         })
         generationConfig = @{
             temperature     = 0.0
-            maxOutputTokens = 120
+            maxOutputTokens = 512
         }
     }
     $payload = $bodyObj | ConvertTo-Json -Depth 6 -Compress

@@ -49,7 +49,7 @@ $payload = @{
     contents = @(@{ parts = @(@{ text = $prompt }) })
     generationConfig = @{
         temperature     = 0.2
-        maxOutputTokens = 600
+        maxOutputTokens = 2048
     }
 } | ConvertTo-Json -Depth 6 -Compress
 
