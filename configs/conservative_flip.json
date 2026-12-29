@@ -28,5 +28,6 @@
     "taker_fee_pct": 0.005
   },
   "scan_limit": 50,
+  "use_ai_check": false,
   "kill_switch": false
 }

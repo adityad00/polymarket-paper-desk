@@ -302,8 +302,9 @@ SKIP: <short reason>
             parts = @(@{ text = $prompt })
         })
         generationConfig = @{
-            temperature = 0.0
-            maxOutputTokens = 80
+            temperature     = 0.0
+            maxOutputTokens = 120
+            thinkingConfig  = @{ thinkingBudget = 0 }
         }
     }
     $payload = $bodyObj | ConvertTo-Json -Depth 6 -Compress
@@ -319,12 +320,24 @@ SKIP: <short reason>
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             $json = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 15
         }
-        $reply = ($json.candidates[0].content.parts[0].text).Trim()
+        if ($json -and $json.error) {
+            $errMsg = ([string]$json.error.message).Replace($apiKey, "***")
+            Write-Warning "AI rule-check API error ($($json.error.code)): $errMsg"
+            return [PSCustomObject]@{ approved = $true; reason = "AI_FALLBACK_API_ERR" }
+        }
+        if (-not $json -or -not $json.candidates -or $json.candidates.Count -eq 0 -or -not $json.candidates[0].content.parts) {
+            $fr = if ($json -and $json.candidates -and $json.candidates.Count -gt 0) { $json.candidates[0].finishReason } else { "none" }
+            Write-Warning "AI rule-check returned empty candidates (finishReason=$fr)"
+            return [PSCustomObject]@{ approved = $true; reason = "AI_FALLBACK_EMPTY" }
+        }
+        $reply = ([string]$json.candidates[0].content.parts[0].text).Trim()
         if ($reply -match '^SKIP:') {
             return [PSCustomObject]@{ approved = $false; reason = $reply }
         }
         return [PSCustomObject]@{ approved = $true; reason = $reply }
     } catch {
+        $errMsg = ($_.Exception.Message).Replace($apiKey, "***")
+        Write-Warning "AI rule-check error: $errMsg"
         return [PSCustomObject]@{ approved = $true; reason = "AI_FALLBACK_ERR" }
     }
 }

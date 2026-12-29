@@ -21,8 +21,8 @@ $config = Get-DeskConfig -RootDir $RootDir -ConfigPath $ConfigPath
 $state = Get-DeskState -RootDir $RootDir -Config $config -StatePath $StatePath
 $alertLines = @()
 
-Write-Output "=== $DeskName ==="
-Write-Output ("UTC Time: {0} | Cash: `${1:N2} | Open: {2}/{3} | Daily PnL: `${4:N2}" -f `
+Write-Host "=== $DeskName ==="
+Write-Host ("UTC Time: {0} | Cash: `${1:N2} | Open: {2}/{3} | Daily PnL: `${4:N2}" -f `
     (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm"),
     $state.cash_usd, $state.open_positions.Count, $config.max_open_positions, $state.daily_pnl)
 
@@ -76,12 +76,12 @@ foreach ($pos in $state.open_positions) {
                 -SizeUsd $netProceeds -Shares $pos.shares -FeeUsd $exitFee -PnlUsd $pnl -Reason $exitReason -JournalPath $JournalPath
 
             $line = ("[{0}] CLOSE {1} | PnL: `${2:N2} ({3})" -f $DeskName, $pos.question, $pnl, $exitReason)
-            Write-Output "  $line"
+            Write-Host "  $line"
             $alertLines += $line
         } else {
             $remainingPositions += $pos
             $unrealized = ([double]$pos.shares * $currentBid) - [double]$pos.cost_usd
-            Write-Output ("  [HOLD]  {0} | Entry {1:N3} -> Bid {2:N3} | uPnL: `${3:N2}" -f `
+            Write-Host ("  [HOLD]  {0} | Entry {1:N3} -> Bid {2:N3} | uPnL: `${3:N2}" -f `
                 $pos.question, $pos.entry_price, $currentBid, $unrealized)
         }
     } catch {
@@ -93,13 +93,13 @@ $state.open_positions = @($remainingPositions)
 
 $canScan = $true
 if ($config.kill_switch) {
-    Write-Output "Kill switch is ON. Skipping new scans."
+    Write-Host "Kill switch is ON. Skipping new scans."
     $canScan = $false
 } elseif ($state.daily_pnl -le (-1.0 * [double]$config.daily_loss_limit_usd)) {
-    Write-Output "Daily loss limit reached. Pausing new entries until next UTC day."
+    Write-Host "Daily loss limit reached. Pausing new entries until next UTC day."
     $canScan = $false
 } elseif ($state.open_positions.Count -ge [int]$config.max_open_positions) {
-    Write-Output "Max open positions reached ($($config.max_open_positions)). Skipping new entries."
+    Write-Host "Max open positions reached ($($config.max_open_positions)). Skipping new entries."
     $canScan = $false
 }
 
@@ -208,11 +208,16 @@ if ($canScan) {
 
         if (-not $chosenStrategy) { $skippedCount++; continue }
 
-        $aiCheck = Invoke-AIRuleCheck -Question $m.question -Description $m.description -Strategy $chosenStrategy -Bid $book.best_bid -Ask $book.best_ask
-        if (-not $aiCheck.approved) {
-            $skippedCount++
-            Write-Output ("  [AI-SKIP] {0} | {1}" -f $m.question, $aiCheck.reason)
-            continue
+        if ($config.use_ai_check -eq $true) {
+            $aiCheck = Invoke-AIRuleCheck -Question $m.question -Description $m.description -Strategy $chosenStrategy -Bid $book.best_bid -Ask $book.best_ask
+            if (-not $aiCheck.approved) {
+                $skippedCount++
+                Write-Host ("  [AI-SKIP] {0} | {1}" -f $m.question, $aiCheck.reason)
+                Write-JournalRow -RootDir $RootDir -Action "SKIP" -Strategy "ai_gate" -MarketId $mktId `
+                    -Question $m.question -Price $book.mid -SizeUsd 0 -Shares 0 -FeeUsd 0 -PnlUsd 0 -Reason $aiCheck.reason -JournalPath $JournalPath
+                continue
+            }
+            Write-Host ("  [AI-PASS] {0} | {1}" -f $m.question, $aiCheck.reason)
         }
 
         $sizeUsd = [math]::Min([double]$config.max_position_usd, $state.cash_usd)
@@ -243,13 +248,13 @@ if ($canScan) {
             -JournalPath $JournalPath
 
         $openLine = ("[{0}] OPEN {1} @ {2:N2} (`${3:N2})" -f $DeskName, $m.question, $entryPrice, $sizeUsd)
-        Write-Output "  $openLine"
+        Write-Host "  $openLine"
         $alertLines += $openLine
     }
 }
 
 Save-DeskState -RootDir $RootDir -State $state -StatePath $StatePath
-Write-Output ("Scan complete: Opened {0}, skipped {1}. Cash: `${2:N2} | Realized PnL: `${3:N2}" -f `
+Write-Host ("Scan complete: Opened {0}, skipped {1}. Cash: `${2:N2} | Realized PnL: `${3:N2}" -f `
     $openedThisRun, $skippedCount, $state.cash_usd, $state.realized_pnl)
 
 if (-not $SkipTelegram -and ($alertLines.Count -gt 0 -or $NotifyAlways)) {

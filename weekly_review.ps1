@@ -34,7 +34,7 @@ if ([string]::IsNullOrWhiteSpace($apiKey)) {
 }
 
 $prompt = @"
-You are a concise, beginner-friendly trading coach reviewing a 3-desk Polymarket paper-trading simulation.
+You are a concise, beginner-friendly trading coach reviewing a 4-desk Polymarket paper-trading simulation.
 Keep it under 12 lines in plain English (no jargon):
 1) Which desk is leading and why
 2) Any pattern in wins vs losses
@@ -47,22 +47,34 @@ $dataBlock
 $uri = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
 $payload = @{
     contents = @(@{ parts = @(@{ text = $prompt }) })
-    generationConfig = @{ temperature = 0.2; maxOutputTokens = 300 }
+    generationConfig = @{
+        temperature     = 0.2
+        maxOutputTokens = 600
+        thinkingConfig  = @{ thinkingBudget = 0 }
+    }
 } | ConvertTo-Json -Depth 6 -Compress
 
 try {
     if ($IsLinux -or $IsMacOS) {
         $resp = (& curl -4 -sS -X POST $uri -H "Content-Type: application/json" --data-raw $payload 2>&1) -join "`n"
-        $json = $resp | ConvertFrom-Json
+        $json = $resp | ConvertFrom-Json -ErrorAction Stop
     } else {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $json = Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 20
     }
-    $coachText = ($json.candidates[0].content.parts[0].text).Trim()
+    if ($json.error) {
+        throw "API error ($($json.error.code)): $($json.error.message)"
+    }
+    if (-not $json -or -not $json.candidates -or $json.candidates.Count -eq 0 -or -not $json.candidates[0].content.parts) {
+        $fr = if ($json -and $json.candidates -and $json.candidates.Count -gt 0) { $json.candidates[0].finishReason } else { "none" }
+        throw "Empty candidates (finishReason=$fr)"
+    }
+    $coachText = ([string]$json.candidates[0].content.parts[0].text).Trim()
     $msg = "Polymarket Weekly AI Coach`n`n$coachText`n`nDashboard: https://adityad00.github.io/polymarket-paper-desk/"
     Send-TelegramAlert -Message $msg
     Write-Output $msg
 } catch {
-    Write-Warning "Weekly AI review failed: $($_.Exception.Message)"
+    $errMsg = ($_.Exception.Message).Replace($apiKey, "***")
+    Write-Warning "Weekly AI review failed: $errMsg"
     Send-TelegramAlert -Message ("Polymarket Weekly Review`n`n" + $dataBlock + "`n`nDashboard: https://adityad00.github.io/polymarket-paper-desk/")
 }
