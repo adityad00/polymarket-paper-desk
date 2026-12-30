@@ -1,21 +1,9 @@
 {
-  "cash_usd": 20.8014,
-  "realized_pnl": -1.6986,
-  "daily_pnl": 0.0,
+  "cash_usd": 20.9302,
+  "realized_pnl": -1.5698,
+  "daily_pnl": 0.1288,
   "daily_date": "2026-12-30",
   "open_positions": [
-    {
-      "market_id": "7488575",
-      "token_id": "41627069532765024932397929593787104643607643990909943637518160293545488558553",
-      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
-      "strategy": "spread_capture",
-      "entry_price": 0.88,
-      "target_price": 0.968,
-      "stop_price": 0.66,
-      "cost_usd": 2.5,
-      "shares": 2.8409,
-      "opened_utc": "2026-12-27T09:51:46Z"
-    },
     {
       "market_id": "7559111",
       "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
@@ -40,9 +28,22 @@
       "cost_usd": 2.5,
       "shares": 6.0976,
       "opened_utc": "2026-12-29T08:24:18Z"
+    },
+    {
+      "market_id": "8024604",
+      "event_id": "1488034",
+      "token_id": "470879753721182627429915710068065678150751792215134122579674188005213470720",
+      "question": "Will Bitcoin dip to $47,500 in December?",
+      "strategy": "spread_capture",
+      "entry_price": 0.48,
+      "target_price": 0.528,
+      "stop_price": 0.36,
+      "cost_usd": 2.5,
+      "shares": 5.2083,
+      "opened_utc": "2026-12-30T13:02:24Z"
     }
   ],
-  "closed_count": 9,
-  "wins": 5,
+  "closed_count": 10,
+  "wins": 6,
   "losses": 4
 }
