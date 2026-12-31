@@ -1,8 +1,8 @@
 {
-  "cash_usd": 21.2562,
-  "realized_pnl": 0.2562,
-  "daily_pnl": 0.1789,
-  "daily_date": "2026-12-30",
+  "cash_usd": 21.4055,
+  "realized_pnl": -2.5945,
+  "daily_pnl": -2.8507,
+  "daily_date": "2026-12-31",
   "open_positions": [
     {
       "market_id": "3399468",
@@ -15,18 +15,6 @@
       "cost_usd": 3.0,
       "shares": 3.2258,
       "opened_utc": "2026-12-22T09:53:42Z"
-    },
-    {
-      "market_id": "7488575",
-      "token_id": "41627069532765024932397929593787104643607643990909943637518160293545488558553",
-      "question": "US x Iran effective ceasefire continues through December 31, 2026?",
-      "strategy": "high_prob_bond",
-      "entry_price": 0.92,
-      "target_price": 0.995,
-      "stop_price": 0.828,
-      "cost_usd": 3.0,
-      "shares": 3.2609,
-      "opened_utc": "2026-12-26T09:28:31Z"
     },
     {
       "market_id": "8102654",
@@ -42,7 +30,7 @@
       "opened_utc": "2026-12-30T13:02:15Z"
     }
   ],
-  "closed_count": 2,
+  "closed_count": 3,
   "wins": 2,
-  "losses": 0
+  "losses": 1
 }

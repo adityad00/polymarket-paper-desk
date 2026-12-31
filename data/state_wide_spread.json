@@ -1,8 +1,8 @@
 {
-  "cash_usd": 20.9302,
-  "realized_pnl": -1.5698,
-  "daily_pnl": 0.1288,
-  "daily_date": "2026-12-30",
+  "cash_usd": 18.6427,
+  "realized_pnl": -3.8573,
+  "daily_pnl": -2.2875,
+  "daily_date": "2026-12-31",
   "open_positions": [
     {
       "market_id": "7559111",
@@ -30,20 +30,20 @@
       "opened_utc": "2026-12-29T08:24:18Z"
     },
     {
-      "market_id": "8024604",
-      "event_id": "1488034",
-      "token_id": "470879753721182627429915710068065678150751792215134122579674188005213470720",
-      "question": "Will Bitcoin dip to $47,500 in December?",
+      "market_id": "8102655",
+      "event_id": "1633543",
+      "token_id": "672016006800425851675814782782297219459744941088373574337174690815000182784",
+      "question": "US x Cuba effective ceasefire continues through January 15, 2027?",
       "strategy": "spread_capture",
-      "entry_price": 0.48,
-      "target_price": 0.528,
-      "stop_price": 0.36,
+      "entry_price": 0.65,
+      "target_price": 0.715,
+      "stop_price": 0.4875,
       "cost_usd": 2.5,
-      "shares": 5.2083,
-      "opened_utc": "2026-12-30T13:02:24Z"
+      "shares": 3.8462,
+      "opened_utc": "2026-12-31T01:14:17Z"
     }
   ],
-  "closed_count": 10,
+  "closed_count": 11,
   "wins": 6,
-  "losses": 4
+  "losses": 5
 }
