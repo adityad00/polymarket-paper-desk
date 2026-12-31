@@ -1,21 +1,9 @@
 {
-  "cash_usd": 22.659,
-  "realized_pnl": -1.341,
-  "daily_pnl": 0.0,
+  "cash_usd": 22.4102,
+  "realized_pnl": -1.5898,
+  "daily_pnl": -0.2488,
   "daily_date": "2026-12-31",
   "open_positions": [
-    {
-      "market_id": "7155684",
-      "token_id": "73912718948027355439920289849333799511921040497144085271179128755343426383085",
-      "question": "Cuban regime falls by June 30, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.25,
-      "target_price": 0.29,
-      "stop_price": 0.2,
-      "cost_usd": 2.0,
-      "shares": 8.0,
-      "opened_utc": "2026-12-28T19:48:38Z"
-    },
     {
       "market_id": "7559111",
       "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
@@ -40,9 +28,22 @@
       "cost_usd": 2.0,
       "shares": 2.8169,
       "opened_utc": "2026-12-30T20:22:53Z"
+    },
+    {
+      "market_id": "8139997",
+      "event_id": "1525658",
+      "token_id": "648275722614066832852556892734679524923507005165270607531025117511392690176",
+      "question": "Israel x Iran ceasefire continues through January 2, 2027?",
+      "strategy": "spread_capture",
+      "entry_price": 0.8,
+      "target_price": 0.88,
+      "stop_price": 0.64,
+      "cost_usd": 2.0,
+      "shares": 2.5,
+      "opened_utc": "2026-12-31T22:29:22Z"
     }
   ],
-  "closed_count": 26,
+  "closed_count": 27,
   "wins": 16,
-  "losses": 10
+  "losses": 11
 }

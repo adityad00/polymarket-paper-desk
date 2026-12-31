@@ -24,3 +24,5 @@
 "2026-12-30T13:02:28Z","PAPER_OPEN","spread_capture","8024604","Will Bitcoin dip to $47,500 in December?","0.48","2.5","5.2083","0","0","bid=0.47 ask=0.49 target=0.528 stop=0.36"
 "2026-12-31T01:14:17Z","PAPER_CLOSE","spread_capture","8024604","Will Bitcoin dip to $47,500 in December?","0.041","0.21","5.2083","0.0011","-2.29","STOP_LOSS"
 "2026-12-31T01:14:22Z","PAPER_OPEN","spread_capture","8102655","US x Cuba effective ceasefire continues through January 15, 2027?","0.65","2.5","3.8462","0","0","bid=0.64 ask=0.66 target=0.715 stop=0.4875"
+"2026-12-31T22:29:43Z","PAPER_CLOSE","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.17","2.64","15.625","0.0133","0.14","TIME_STOP_72H"
+"2026-12-31T22:29:50Z","PAPER_OPEN","spread_capture","8139994","Israel x Iran ceasefire continues through January 3, 2027?","0.77","2.5","3.2468","0","0","bid=0.76 ask=0.79 target=0.847 stop=0.5775"
