@@ -1,8 +1,8 @@
 {
-  "cash_usd": 24.6152,
+  "cash_usd": 18.6152,
   "realized_pnl": -2.3848,
-  "daily_pnl": -2.641,
-  "daily_date": "2026-12-31",
+  "daily_pnl": 0.0,
+  "daily_date": "2027-01-01",
   "open_positions": [
     {
       "market_id": "8102654",
@@ -16,6 +16,32 @@
       "cost_usd": 3.0,
       "shares": 3.1579,
       "opened_utc": "2026-12-30T13:02:15Z"
+    },
+    {
+      "market_id": "3215013",
+      "event_id": "770451",
+      "token_id": "58421987972100586826330616250690474504359298033602990223828098109695719571344",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.91,
+      "target_price": 0.995,
+      "stop_price": 0.819,
+      "cost_usd": 3.0,
+      "shares": 3.2967,
+      "opened_utc": "2027-01-01T03:08:02Z"
+    },
+    {
+      "market_id": "8139999",
+      "event_id": "1525658",
+      "token_id": "469169214594052986521001818473461029250393200739894249496552871074709110784",
+      "question": "Israel x Iran ceasefire continues through January 1, 2027?",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.93,
+      "target_price": 0.995,
+      "stop_price": 0.837,
+      "cost_usd": 3.0,
+      "shares": 3.2258,
+      "opened_utc": "2027-01-01T03:08:02Z"
     }
   ],
   "closed_count": 4,
