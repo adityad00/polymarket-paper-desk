@@ -10,3 +10,5 @@
 "2026-12-31T22:29:21Z","PAPER_CLOSE","high_prob_bond","3399468","Israel x Iran ceasefire continues through December 31?","0.995","3.21","3.2258","0","0.21","TARGET_HIT"
 "2027-01-01T03:08:02Z","PAPER_OPEN","high_prob_bond","3215013","Will the Fed increase interest rates by 25 bps after the January 2027 meeting?","0.91","3","3.2967","0","0","bid=0.9 ask=0.91 target=0.995 stop=0.819"
 "2027-01-01T03:08:03Z","PAPER_OPEN","high_prob_bond","8139999","Israel x Iran ceasefire continues through January 1, 2027?","0.93","3","3.2258","0","0","bid=0.92 ask=0.94 target=0.995 stop=0.837"
+"2027-01-01T11:39:50Z","PAPER_CLOSE","high_prob_bond","8102654","US x Cuba effective ceasefire continues through December 31, 2026?","0.995","3.14","3.1579","0","0.14","TARGET_HIT"
+"2027-01-01T11:39:54Z","PAPER_OPEN","high_prob_bond","8160605","M15 Monastir: Kasra Rahmani vs Kris van Wyk","0.91","3","3.2967","0","0","bid=0.9 ask=0.91 target=0.995 stop=0.819"

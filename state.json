@@ -1,22 +1,9 @@
 {
-  "cash_usd": 19.3987,
-  "realized_pnl": -4.6013,
-  "daily_pnl": 0.0,
+  "cash_usd": 18.7285,
+  "realized_pnl": -5.2715,
+  "daily_pnl": -0.6702,
   "daily_date": "2027-01-01",
   "open_positions": [
-    {
-      "market_id": "5203096",
-      "event_id": "1045598",
-      "token_id": "106179831167416052348373382269250029366852952347270922562142941016705052318289",
-      "question": "Russia military action against an EU country by December 31, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.41,
-      "target_price": 0.451,
-      "stop_price": 0.3485,
-      "cost_usd": 3.0,
-      "shares": 7.3171,
-      "opened_utc": "2026-12-29T08:24:12Z"
-    },
     {
       "market_id": "8102655",
       "event_id": "1633543",
@@ -29,9 +16,22 @@
       "cost_usd": 3.0,
       "shares": 4.4776,
       "opened_utc": "2026-12-31T22:29:26Z"
+    },
+    {
+      "market_id": "8085205",
+      "event_id": "1629350",
+      "token_id": "753402138472752456015349565694559925684318722012498784251983977619629539328",
+      "question": "Will Ethereum reach $1,700 December 28-January 3?",
+      "strategy": "spread_capture",
+      "entry_price": 0.24,
+      "target_price": 0.28,
+      "stop_price": 0.204,
+      "cost_usd": 3.0,
+      "shares": 12.5,
+      "opened_utc": "2027-01-01T11:39:57Z"
     }
   ],
-  "closed_count": 12,
+  "closed_count": 13,
   "wins": 8,
-  "losses": 4
+  "losses": 5
 }

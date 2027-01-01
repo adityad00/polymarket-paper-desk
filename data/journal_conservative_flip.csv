@@ -58,3 +58,5 @@
 "2026-12-31T22:29:25Z","PAPER_OPEN","spread_capture","8139997","Israel x Iran ceasefire continues through January 2, 2027?","0.8","2","2.5","0","0","bid=0.79 ask=0.81 target=0.88 stop=0.64"
 "2027-01-01T03:08:03Z","PAPER_CLOSE","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.17","2.11","12.5","0.0106","0.11","TIME_STOP_72H"
 "2027-01-01T03:08:05Z","PAPER_OPEN","spread_capture","8161043","Brisbane International, Qualification: Polina Kudermetova vs Rebecca Sramkova","0.5","2","4","0","0","bid=0.5 ask=0.51 target=0.55 stop=0.4"
+"2027-01-01T11:39:55Z","PAPER_CLOSE","spread_capture","8161043","Brisbane International, Qualification: Polina Kudermetova vs Rebecca Sramkova","0","0","4","0","-2","MARKET_RESOLVED"
+"2027-01-01T11:39:57Z","PAPER_OPEN","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.17","2","11.7647","0","0","bid=0.17 ask=0.18 target=0.21 stop=0.136"

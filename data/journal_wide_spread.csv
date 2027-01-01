@@ -26,3 +26,5 @@
 "2026-12-31T01:14:22Z","PAPER_OPEN","spread_capture","8102655","US x Cuba effective ceasefire continues through January 15, 2027?","0.65","2.5","3.8462","0","0","bid=0.64 ask=0.66 target=0.715 stop=0.4875"
 "2026-12-31T22:29:43Z","PAPER_CLOSE","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.17","2.64","15.625","0.0133","0.14","TIME_STOP_72H"
 "2026-12-31T22:29:50Z","PAPER_OPEN","spread_capture","8139994","Israel x Iran ceasefire continues through January 3, 2027?","0.77","2.5","3.2468","0","0","bid=0.76 ask=0.79 target=0.847 stop=0.5775"
+"2027-01-01T11:40:24Z","PAPER_CLOSE","spread_capture","5203096","Russia military action against an EU country by December 31, 2027?","0.32","1.94","6.0976","0.0098","-0.56","TIME_STOP_72H"
+"2027-01-01T11:40:31Z","PAPER_OPEN","spread_capture","7707955","Will the Fed increase interest rates by 25 bps after the June 2027 meeting?","0.42","2.5","5.9524","0","0","bid=0.41 ask=0.43 target=0.462 stop=0.315"

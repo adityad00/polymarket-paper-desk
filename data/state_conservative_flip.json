@@ -1,7 +1,7 @@
 {
-  "cash_usd": 22.5246,
-  "realized_pnl": -1.4754,
-  "daily_pnl": 0.1144,
+  "cash_usd": 20.5246,
+  "realized_pnl": -3.4754,
+  "daily_pnl": -1.8856,
   "daily_date": "2027-01-01",
   "open_positions": [
     {
@@ -31,20 +31,20 @@
       "opened_utc": "2026-12-31T22:29:22Z"
     },
     {
-      "market_id": "8161043",
-      "event_id": "1647083",
-      "token_id": "686275916644749003617698047250685420411266236371227718756882983146351493120",
-      "question": "Brisbane International, Qualification: Polina Kudermetova vs Rebecca Sramkova",
+      "market_id": "7559111",
+      "event_id": "153719",
+      "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
+      "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
       "strategy": "spread_capture",
-      "entry_price": 0.5,
-      "target_price": 0.55,
-      "stop_price": 0.4,
+      "entry_price": 0.17,
+      "target_price": 0.21,
+      "stop_price": 0.136,
       "cost_usd": 2.0,
-      "shares": 4.0,
-      "opened_utc": "2027-01-01T03:08:03Z"
+      "shares": 11.7647,
+      "opened_utc": "2027-01-01T11:39:55Z"
     }
   ],
-  "closed_count": 28,
+  "closed_count": 29,
   "wins": 17,
-  "losses": 11
+  "losses": 12
 }

@@ -1,22 +1,9 @@
 {
-  "cash_usd": 18.7857,
-  "realized_pnl": -3.7143,
-  "daily_pnl": 0.0,
+  "cash_usd": 18.2272,
+  "realized_pnl": -4.2728,
+  "daily_pnl": -0.5585,
   "daily_date": "2027-01-01",
   "open_positions": [
-    {
-      "market_id": "5203096",
-      "event_id": "1045598",
-      "token_id": "106179831167416052348373382269250029366852952347270922562142941016705052318289",
-      "question": "Russia military action against an EU country by December 31, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.41,
-      "target_price": 0.451,
-      "stop_price": 0.3075,
-      "cost_usd": 2.5,
-      "shares": 6.0976,
-      "opened_utc": "2026-12-29T08:24:18Z"
-    },
     {
       "market_id": "8102655",
       "event_id": "1633543",
@@ -42,9 +29,22 @@
       "cost_usd": 2.5,
       "shares": 3.2468,
       "opened_utc": "2026-12-31T22:29:44Z"
+    },
+    {
+      "market_id": "7707955",
+      "event_id": "1535491",
+      "token_id": "1180903441547063864657881908193757077125185972110402534765919020329721660160",
+      "question": "Will the Fed increase interest rates by 25 bps after the June 2027 meeting?",
+      "strategy": "spread_capture",
+      "entry_price": 0.42,
+      "target_price": 0.462,
+      "stop_price": 0.315,
+      "cost_usd": 2.5,
+      "shares": 5.9524,
+      "opened_utc": "2027-01-01T11:40:24Z"
     }
   ],
-  "closed_count": 12,
+  "closed_count": 13,
   "wins": 7,
-  "losses": 5
+  "losses": 6
 }

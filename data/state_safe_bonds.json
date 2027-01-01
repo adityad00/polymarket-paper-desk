@@ -1,22 +1,9 @@
 {
-  "cash_usd": 18.6152,
-  "realized_pnl": -2.3848,
-  "daily_pnl": 0.0,
+  "cash_usd": 18.7573,
+  "realized_pnl": -2.2427,
+  "daily_pnl": 0.1421,
   "daily_date": "2027-01-01",
   "open_positions": [
-    {
-      "market_id": "8102654",
-      "event_id": "1633543",
-      "token_id": "725984745708136985629838645119118447682698148096228920326540492245412347904",
-      "question": "US x Cuba effective ceasefire continues through December 31, 2026?",
-      "strategy": "high_prob_bond",
-      "entry_price": 0.95,
-      "target_price": 0.995,
-      "stop_price": 0.855,
-      "cost_usd": 3.0,
-      "shares": 3.1579,
-      "opened_utc": "2026-12-30T13:02:15Z"
-    },
     {
       "market_id": "3215013",
       "event_id": "770451",
@@ -42,9 +29,22 @@
       "cost_usd": 3.0,
       "shares": 3.2258,
       "opened_utc": "2027-01-01T03:08:02Z"
+    },
+    {
+      "market_id": "8160605",
+      "event_id": "1646907",
+      "token_id": "895133753840095484619079156006267347234833835867922394280564335492529651712",
+      "question": "M15 Monastir: Kasra Rahmani vs Kris van Wyk",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.91,
+      "target_price": 0.995,
+      "stop_price": 0.819,
+      "cost_usd": 3.0,
+      "shares": 3.2967,
+      "opened_utc": "2027-01-01T11:39:51Z"
     }
   ],
-  "closed_count": 4,
-  "wins": 3,
+  "closed_count": 5,
+  "wins": 4,
   "losses": 1
 }
