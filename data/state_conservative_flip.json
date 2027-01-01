@@ -1,7 +1,7 @@
 {
-  "cash_usd": 20.5246,
-  "realized_pnl": -3.4754,
-  "daily_pnl": -1.8856,
+  "cash_usd": 20.0668,
+  "realized_pnl": -3.9332,
+  "daily_pnl": -2.3434,
   "daily_date": "2027-01-01",
   "open_positions": [
     {
@@ -18,19 +18,6 @@
       "opened_utc": "2026-12-30T20:22:53Z"
     },
     {
-      "market_id": "8139997",
-      "event_id": "1525658",
-      "token_id": "648275722614066832852556892734679524923507005165270607531025117511392690176",
-      "question": "Israel x Iran ceasefire continues through January 2, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.8,
-      "target_price": 0.88,
-      "stop_price": 0.64,
-      "cost_usd": 2.0,
-      "shares": 2.5,
-      "opened_utc": "2026-12-31T22:29:22Z"
-    },
-    {
       "market_id": "7559111",
       "event_id": "153719",
       "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
@@ -42,9 +29,22 @@
       "cost_usd": 2.0,
       "shares": 11.7647,
       "opened_utc": "2027-01-01T11:39:55Z"
+    },
+    {
+      "market_id": "8139995",
+      "event_id": "1525658",
+      "token_id": "663264323103826674502722059304490989897165331575591480366043804400376348672",
+      "question": "Israel x Iran ceasefire continues through January 4, 2027?",
+      "strategy": "spread_capture",
+      "entry_price": 0.56,
+      "target_price": 0.616,
+      "stop_price": 0.448,
+      "cost_usd": 2.0,
+      "shares": 3.5714,
+      "opened_utc": "2027-01-01T19:30:15Z"
     }
   ],
-  "closed_count": 29,
+  "closed_count": 30,
   "wins": 17,
-  "losses": 12
+  "losses": 13
 }

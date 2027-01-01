@@ -1,37 +1,10 @@
 {
-  "cash_usd": 18.7285,
-  "realized_pnl": -5.2715,
-  "daily_pnl": -0.6702,
+  "cash_usd": 24.3916,
+  "realized_pnl": -5.6084,
+  "daily_pnl": -1.0071,
   "daily_date": "2027-01-01",
-  "open_positions": [
-    {
-      "market_id": "8102655",
-      "event_id": "1633543",
-      "token_id": "672016006800425851675814782782297219459744941088373574337174690815000182784",
-      "question": "US x Cuba effective ceasefire continues through January 15, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.67,
-      "target_price": 0.737,
-      "stop_price": 0.5695,
-      "cost_usd": 3.0,
-      "shares": 4.4776,
-      "opened_utc": "2026-12-31T22:29:26Z"
-    },
-    {
-      "market_id": "8085205",
-      "event_id": "1629350",
-      "token_id": "753402138472752456015349565694559925684318722012498784251983977619629539328",
-      "question": "Will Ethereum reach $1,700 December 28-January 3?",
-      "strategy": "spread_capture",
-      "entry_price": 0.24,
-      "target_price": 0.28,
-      "stop_price": 0.204,
-      "cost_usd": 3.0,
-      "shares": 12.5,
-      "opened_utc": "2027-01-01T11:39:57Z"
-    }
-  ],
-  "closed_count": 13,
-  "wins": 8,
-  "losses": 5
+  "open_positions": [],
+  "closed_count": 15,
+  "wins": 9,
+  "losses": 6
 }

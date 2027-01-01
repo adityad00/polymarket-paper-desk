@@ -1,35 +1,9 @@
 {
-  "cash_usd": 18.2272,
-  "realized_pnl": -4.2728,
-  "daily_pnl": -0.5585,
+  "cash_usd": 17.754,
+  "realized_pnl": -4.746,
+  "daily_pnl": -1.0317,
   "daily_date": "2027-01-01",
   "open_positions": [
-    {
-      "market_id": "8102655",
-      "event_id": "1633543",
-      "token_id": "672016006800425851675814782782297219459744941088373574337174690815000182784",
-      "question": "US x Cuba effective ceasefire continues through January 15, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.65,
-      "target_price": 0.715,
-      "stop_price": 0.4875,
-      "cost_usd": 2.5,
-      "shares": 3.8462,
-      "opened_utc": "2026-12-31T01:14:17Z"
-    },
-    {
-      "market_id": "8139994",
-      "event_id": "1525658",
-      "token_id": "528967665202340396245543355479600916641877189400036844200075745849394593792",
-      "question": "Israel x Iran ceasefire continues through January 3, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.77,
-      "target_price": 0.847,
-      "stop_price": 0.5775,
-      "cost_usd": 2.5,
-      "shares": 3.2468,
-      "opened_utc": "2026-12-31T22:29:44Z"
-    },
     {
       "market_id": "7707955",
       "event_id": "1535491",
@@ -42,9 +16,35 @@
       "cost_usd": 2.5,
       "shares": 5.9524,
       "opened_utc": "2027-01-01T11:40:24Z"
+    },
+    {
+      "market_id": "7669610",
+      "event_id": "1525658",
+      "token_id": "754374424392616270594892668883244087444001169638084084792576752757770289152",
+      "question": "Israel x Iran ceasefire continues through January 31, 2027?",
+      "strategy": "spread_capture",
+      "entry_price": 0.36,
+      "target_price": 0.4,
+      "stop_price": 0.27,
+      "cost_usd": 2.5,
+      "shares": 6.9444,
+      "opened_utc": "2027-01-01T19:30:35Z"
+    },
+    {
+      "market_id": "7973192",
+      "event_id": "1599203",
+      "token_id": "731802527468635071100481846492016587909547587602755640181266981712436396032",
+      "question": "Spread: Texas (-3.5)",
+      "strategy": "spread_capture",
+      "entry_price": 0.47,
+      "target_price": 0.517,
+      "stop_price": 0.3525,
+      "cost_usd": 2.5,
+      "shares": 5.3191,
+      "opened_utc": "2027-01-01T19:30:35Z"
     }
   ],
-  "closed_count": 13,
-  "wins": 7,
-  "losses": 6
+  "closed_count": 15,
+  "wins": 8,
+  "losses": 7
 }
