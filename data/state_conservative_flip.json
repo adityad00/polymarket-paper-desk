@@ -1,8 +1,8 @@
 {
-  "cash_usd": 20.0668,
-  "realized_pnl": -3.9332,
-  "daily_pnl": -2.3434,
-  "daily_date": "2027-01-01",
+  "cash_usd": 18.0668,
+  "realized_pnl": -5.9332,
+  "daily_pnl": -2.0,
+  "daily_date": "2027-01-02",
   "open_positions": [
     {
       "market_id": "8102655",
@@ -31,20 +31,20 @@
       "opened_utc": "2027-01-01T11:39:55Z"
     },
     {
-      "market_id": "8139995",
-      "event_id": "1525658",
-      "token_id": "663264323103826674502722059304490989897165331575591480366043804400376348672",
-      "question": "Israel x Iran ceasefire continues through January 4, 2027?",
+      "market_id": "8114514",
+      "event_id": "255195",
+      "token_id": "87270796715477925887098380279379278517958542401875957075534581495976704118976",
+      "question": "Iran leadership change by January 31, 2027?",
       "strategy": "spread_capture",
-      "entry_price": 0.56,
-      "target_price": 0.616,
-      "stop_price": 0.448,
+      "entry_price": 0.67,
+      "target_price": 0.737,
+      "stop_price": 0.536,
       "cost_usd": 2.0,
-      "shares": 3.5714,
-      "opened_utc": "2027-01-01T19:30:15Z"
+      "shares": 2.9851,
+      "opened_utc": "2027-01-02T01:06:04Z"
     }
   ],
-  "closed_count": 30,
+  "closed_count": 31,
   "wins": 17,
-  "losses": 13
+  "losses": 14
 }

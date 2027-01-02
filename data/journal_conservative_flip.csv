@@ -62,3 +62,5 @@
 "2027-01-01T11:39:57Z","PAPER_OPEN","spread_capture","7559111","Will Satoshi move any Bitcoin by June 30, 2027?","0.17","2","11.7647","0","0","bid=0.17 ask=0.18 target=0.21 stop=0.136"
 "2027-01-01T19:30:14Z","PAPER_CLOSE","spread_capture","8139997","Israel x Iran ceasefire continues through January 2, 2027?","0.62","1.54","2.5","0.0078","-0.46","STOP_LOSS"
 "2027-01-01T19:30:17Z","PAPER_OPEN","spread_capture","8139995","Israel x Iran ceasefire continues through January 4, 2027?","0.56","2","3.5714","0","0","bid=0.55 ask=0.57 target=0.616 stop=0.448"
+"2027-01-02T01:06:04Z","PAPER_CLOSE","spread_capture","8139995","Israel x Iran ceasefire continues through January 4, 2027?","0","0","3.5714","0","-2","MARKET_RESOLVED"
+"2027-01-02T01:06:05Z","PAPER_OPEN","spread_capture","8114514","Iran leadership change by January 31, 2027?","0.67","2","2.9851","0","0","bid=0.67 ask=0.682 target=0.737 stop=0.536"

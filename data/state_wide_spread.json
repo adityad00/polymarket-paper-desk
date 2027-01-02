@@ -1,8 +1,8 @@
 {
   "cash_usd": 17.754,
-  "realized_pnl": -4.746,
-  "daily_pnl": -1.0317,
-  "daily_date": "2027-01-01",
+  "realized_pnl": -7.246,
+  "daily_pnl": -2.5,
+  "daily_date": "2027-01-02",
   "open_positions": [
     {
       "market_id": "7707955",
@@ -18,19 +18,6 @@
       "opened_utc": "2027-01-01T11:40:24Z"
     },
     {
-      "market_id": "7669610",
-      "event_id": "1525658",
-      "token_id": "754374424392616270594892668883244087444001169638084084792576752757770289152",
-      "question": "Israel x Iran ceasefire continues through January 31, 2027?",
-      "strategy": "spread_capture",
-      "entry_price": 0.36,
-      "target_price": 0.4,
-      "stop_price": 0.27,
-      "cost_usd": 2.5,
-      "shares": 6.9444,
-      "opened_utc": "2027-01-01T19:30:35Z"
-    },
-    {
       "market_id": "7973192",
       "event_id": "1599203",
       "token_id": "731802527468635071100481846492016587909547587602755640181266981712436396032",
@@ -44,7 +31,7 @@
       "opened_utc": "2027-01-01T19:30:35Z"
     }
   ],
-  "closed_count": 15,
+  "closed_count": 16,
   "wins": 8,
-  "losses": 7
+  "losses": 8
 }

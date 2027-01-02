@@ -1,8 +1,8 @@
 {
-  "cash_usd": 19.054,
-  "realized_pnl": -1.946,
-  "daily_pnl": 0.4388,
-  "daily_date": "2027-01-01",
+  "cash_usd": 21.6078,
+  "realized_pnl": -2.3922,
+  "daily_pnl": -0.4462,
+  "daily_date": "2027-01-02",
   "open_positions": [
     {
       "market_id": "3215013",
@@ -29,22 +29,9 @@
       "cost_usd": 3.0,
       "shares": 3.2258,
       "opened_utc": "2027-01-01T03:08:02Z"
-    },
-    {
-      "market_id": "8123291",
-      "event_id": "1633543",
-      "token_id": "644859303267549484214020587074488945584072048894180307303844195748575969280",
-      "question": "US x Cuba effective ceasefire continues through January 5, 2027?",
-      "strategy": "high_prob_bond",
-      "entry_price": 0.9,
-      "target_price": 0.995,
-      "stop_price": 0.81,
-      "cost_usd": 3.0,
-      "shares": 3.3333,
-      "opened_utc": "2027-01-01T19:30:08Z"
     }
   ],
-  "closed_count": 6,
+  "closed_count": 7,
   "wins": 5,
-  "losses": 1
+  "losses": 2
 }
