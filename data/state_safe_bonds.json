@@ -1,5 +1,5 @@
 {
-  "cash_usd": 21.6078,
+  "cash_usd": 18.6078,
   "realized_pnl": -2.3922,
   "daily_pnl": -0.4462,
   "daily_date": "2027-01-02",
@@ -29,6 +29,19 @@
       "cost_usd": 3.0,
       "shares": 3.2258,
       "opened_utc": "2027-01-01T03:08:02Z"
+    },
+    {
+      "market_id": "7948412",
+      "event_id": "1592760",
+      "token_id": "749883583018147128684018885094335629279865786410211253630266071898063372288",
+      "question": "Sydney FC vs. Brisbane Roar FC: O/U 0.5",
+      "strategy": "high_prob_bond",
+      "entry_price": 0.95,
+      "target_price": 0.995,
+      "stop_price": 0.855,
+      "cost_usd": 3.0,
+      "shares": 3.1579,
+      "opened_utc": "2027-01-02T08:09:17Z"
     }
   ],
   "closed_count": 7,

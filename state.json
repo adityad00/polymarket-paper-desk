@@ -1,5 +1,5 @@
 {
-  "cash_usd": 18.3916,
+  "cash_usd": 15.3916,
   "realized_pnl": -5.6084,
   "daily_pnl": 0.0,
   "daily_date": "2027-01-02",
@@ -29,6 +29,19 @@
       "cost_usd": 3.0,
       "shares": 4.6875,
       "opened_utc": "2027-01-02T01:06:05Z"
+    },
+    {
+      "market_id": "7277906",
+      "event_id": "1445749",
+      "token_id": "56744960523067216708088577780737386609755066752336622497008151970898856724825",
+      "question": "Will the average Ornn B200 rental price in January 2027 be above $7.50?",
+      "strategy": "spread_capture",
+      "entry_price": 0.44,
+      "target_price": 0.484,
+      "stop_price": 0.374,
+      "cost_usd": 3.0,
+      "shares": 6.8182,
+      "opened_utc": "2027-01-02T08:09:28Z"
     }
   ],
   "closed_count": 15,

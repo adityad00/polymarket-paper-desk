@@ -74,3 +74,6 @@
 "2027-01-02T01:06:13Z","PAPER_OPEN","spread_capture","8102656","US x Cuba effective ceasefire continues through January 31, 2027?","0.57","3","5.2632","0","0","bid=0.56 ask=0.59 target=0.627 stop=0.4845"
 "2027-01-02T01:06:15Z","SKIP","ai_gate","8168301","Will Bitcoin dip to $35,000 in January?","0.16","0","0","0","0","SKIP: Expired date (January has already passed)"
 "2027-01-02T01:06:17Z","PAPER_OPEN","spread_capture","8085129","Will Bitcoin dip to $46,000 December 28-January 3?","0.64","3","4.6875","0","0","bid=0.63 ask=0.65 target=0.704 stop=0.544"
+"2027-01-02T08:09:33Z","SKIP","ai_gate","8114513","Iran leadership change by February 28, 2027?","0.76","0","0","0","0","SKIP: Subjective 'de facto leader' determination and reliance on consensus of credible reporting introduce ambiguity and resolution risk."
+"2027-01-02T08:09:34Z","SKIP","ai_gate","4906129","US announces end of Iranian blockade by March 31, 2027?","0.33","0","0","0","0","SKIP: Subjective criteria regarding what constitutes an ""announcement"" of the end of a blockade and potential ambiguity around partial restrictions."
+"2027-01-02T08:09:39Z","PAPER_OPEN","spread_capture","7277906","Will the average Ornn B200 rental price in January 2027 be above $7.50?","0.44","3","6.8182","0","0","bid=0.43 ask=0.45 target=0.484 stop=0.374"
